@@ -136,7 +136,7 @@
   };
 
   Agent.prototype.greet = function () {
-    return this.reply({ text: ['Hi, I\'m Jawad\'s assistant. Ask me about his work, or pick a question below.'], actions: [] }, true);
+    return this.reply({ text: ['Hi, I\'m Jawad\'s assistant. Ask me about the seven AI products he\'s built, his projects, or how he can help your team.'], actions: [] }, true);
   };
 
   Agent.prototype.ask = function (q, it) {
