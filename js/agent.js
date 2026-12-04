@@ -162,7 +162,9 @@
   Agent.prototype.reply = async function (it, quiet) {
     var self = this;
     self.busy = true;
-    var el = self.add('msg-bot');
+    var el = self.add('msg-bot', '<span class="typing"><i></i><i></i><i></i></span>');
+    await wait(quiet ? 500 : 650);
+    el.innerHTML = '';
     if (it.steps && it.steps.length && !quiet) {
       var st = document.createElement('div'); st.className = 'steps'; el.appendChild(st);
       for (var i = 0; i < it.steps.length; i++) {

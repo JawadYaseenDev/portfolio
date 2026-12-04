@@ -67,13 +67,9 @@
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-grid" aria-hidden="true"></div>
-
-  <div class="hero-orbit" aria-hidden="true">
-    <svg viewBox="0 0 600 600"><circle cx="300" cy="300" r="290"/><circle cx="300" cy="300" r="220"/></svg>
-    <div class="orbit-ring" data-r="290">
-      <span>Python</span><span>n8n</span><span>LLM agents</span><span>RAG</span><span>FastAPI</span><span>LangChain</span>
-    </div>
-  </div>
+  <div class="hero-blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div class="orbit-rings" aria-hidden="true"><i class="or1"></i><i class="or2"></i></div>
+  <div class="orbit" aria-label="Tools I use: Python, OpenAI, n8n, LangChain, FastAPI, Zapier, PyTorch, Hugging Face, TensorFlow, Flutter, MySQL and Git" role="img"></div>
 
   <h1 class="hero-name" aria-label="Jawad Yaseen">
     <span class="hn-word hn-1" aria-hidden="true">Jawad</span>
@@ -81,7 +77,7 @@
   </h1>
 
   <figure class="hero-photo">
-    <img src="img/jawad.webp" width="422" height="1078" alt="Jawad Yaseen in a dark suit" fetchpriority="high">
+    <img src="img/jawad.webp" width="416" height="1078" alt="Jawad Yaseen in a dark suit" fetchpriority="high">
   </figure>
 
   <div class="hero-meta">
@@ -99,13 +95,15 @@
   </div>
 
   <div class="agent-slot">
+    <span class="agent-bubble" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="currentColor"/></svg>Ask me anything</span>
     <aside class="agent" id="agent" aria-label="Ask Jawad's agent">
       <button class="agent-head" type="button" aria-expanded="true">
-        <span class="agent-ava"><img src="img/jawad-headshot.webp" alt="" width="36" height="36"></span>
+        <span class="agent-ava"><img src="img/jawad-headshot.webp" alt="" width="36" height="36"><i></i></span>
         <span class="agent-who">
-          <b>Jawad's agent</b>
-          <small><i></i>online · answers from his real CV</small>
+          <b>Jawad's agent <span class="ai-tag">AI</span></b>
+          <small>online · answers from his real CV</small>
         </span>
+        <span class="agent-badge" aria-hidden="true">1</span>
         <span class="agent-toggle" aria-hidden="true"></span>
       </button>
       <div class="agent-body">
@@ -326,38 +324,71 @@
 
 <!-- RESEARCH -->
 <section class="section research" id="research">
-  <div class="wrap research-grid">
-    <div class="research-urdu" aria-hidden="true">
-      <span class="urdu">جواد یاسین</span>
-      <span class="mono research-trans">jawād yāsīn · native Urdu speaker</span>
+  <div class="wrap">
+    <div class="research-head">
+      <div>
+        <p class="eyebrow mono"><span class="idx">04</span> For researchers</p>
+        <h2 class="h2 reveal-lines">Low-resource NLP research, with an <em class="serif">engineer's hands.</em></h2>
+      </div>
+      <div class="research-side">
+        <p class="research-copy">I'm a native Urdu speaker with hands-on NLP experience. I'd like to join a lab as a remote research assistant for 2–3 months and take real work off your plate.</p>
+        <a class="btn btn-light magnetic" href="mailto:jawadyaseen140@gmail.com?subject=Research%20collaboration">Write to me about a project <span aria-hidden="true">→</span></a>
+      </div>
     </div>
-    <div>
-      <p class="eyebrow mono"><span class="idx">04</span> For researchers</p>
-      <h2 class="h2 reveal-lines">Low-resource Urdu NLP, with an <em class="serif">engineer's hands.</em></h2>
-      <p class="research-copy">I already built a bias and framing system for Pakistani news. I'd like to support research as a remote assistant: Urdu datasets, replications, evaluation scripts, annotation and working demos.</p>
-      <ul class="interests">
-        <li>Urdu and South Asian NLP</li>
-        <li>Misinformation and computational journalism</li>
-        <li>Multilingual LLM evaluation</li>
-        <li>HCI and AI</li>
-      </ul>
-      <a class="link-arrow" href="mailto:jawadyaseen140@gmail.com?subject=Research%20collaboration">Write to me about a project <span aria-hidden="true">→</span></a>
+
+    <div class="bento">
+      <article class="bt bt-feature">
+        <p class="bt-kicker mono">Already built</p>
+        <h3>News-Narrative</h3>
+        <p>Bias, credibility and framing analysis for Pakistani news: article-level Left / Centre / Right classification, narrative framing detection and an outlet-level dashboard, with explainability in mind.</p>
+        <div class="vb-scale bt-scale" aria-hidden="true">
+          <span>Left</span><span>Centre</span><span>Right</span>
+          <div class="vb-track"><i class="vb-dot d1"></i><i class="vb-dot d2"></i><i class="vb-dot d3"></i><i class="vb-dot d4"></i></div>
+        </div>
+        <a class="link-arrow" href="https://github.com/JawadYaseenDev/News-Narrative" target="_blank" rel="noopener">Read the code and documentation <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="bt c-blue">
+        <span class="bt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+        <h3>Urdu datasets</h3><p>Collect, clean and label Urdu and Roman-Urdu text for your task.</p>
+      </article>
+      <article class="bt c-coral">
+        <span class="bt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 18h5"/></svg></span>
+        <h3>Replications</h3><p>Re-run a paper's experiments and document what holds up.</p>
+      </article>
+      <article class="bt c-mint">
+        <span class="bt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <h3>LLM evaluation</h3><p>Evaluation scripts and benchmarks for multilingual models.</p>
+      </article>
+      <article class="bt c-sun">
+        <span class="bt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 10l2 2-2 2M13 14h3"/></svg></span>
+        <h3>Working demos</h3><p>Turn a model into a demo or dashboard people can click.</p>
+      </article>
     </div>
+
+    <ul class="interests" aria-label="Research interests">
+      <li>Urdu and South Asian NLP</li>
+      <li>Misinformation and computational journalism</li>
+      <li>Multilingual LLM evaluation</li>
+      <li>HCI and AI</li>
+    </ul>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section class="section about" id="about">
   <div class="wrap about-grid">
-    <figure class="about-photo">
-      <img src="img/jawad-headshot.webp" alt="Portrait of Jawad Yaseen" width="700" height="852" loading="lazy">
-      <figcaption class="mono">Rahim Yar Khan, Pakistan · UTC+5</figcaption>
-    </figure>
-    <div class="about-text">
+    <div class="about-intro">
       <p class="eyebrow mono"><span class="idx">05</span> About</p>
       <h2 class="h2 reveal-lines">Engineer by training, <em class="serif">operator</em> by habit.</h2>
       <p>I'm a Computer Science graduate (KFUEIT, CGPA 3.62) and Co-Founder of a small software company. Running PentaDevs taught me what clients actually need: fewer manual steps, fast replies, and systems a non-technical team can trust. Now I focus on the AI side of that work.</p>
-      <p>I work remotely in US or UK hours, full-time, part-time or by contract.</p>
+      <div class="facts">
+        <div class="fact c-blue"><span class="mono">Based in</span><b>Rahim Yar Khan, PK</b><small>UTC+5</small></div>
+        <div class="fact c-coral"><span class="mono">Works</span><b>US or UK hours</b><small>Remote</small></div>
+        <div class="fact c-mint"><span class="mono">Open to</span><b>Full-time, part-time</b><small>or contract</small></div>
+        <div class="fact c-sun"><span class="mono">Speaks</span><b>English, Urdu</b><small>German (learning)</small></div>
+      </div>
+    </div>
+    <div class="about-text">
 
       <ol class="timeline">
         <li><span class="mono">2025 – now</span><div><b>Co-Founder and COO, PentaDevs</b><p>Lead 4+ developers, 8+ client projects, 15+ discovery calls. Product: Sello bots.</p></div></li>
@@ -368,8 +399,6 @@
       <div class="certs">
         <p class="mono certs-h">Certificates</p>
         <p>IBM Machine Learning with Python · IBM Deep Learning and Neural Networks with Keras · IBM AI Engineering Professional Certificate (in progress) · Udemy Complete A.I. and ML, Data Science Bootcamp</p>
-        <p class="mono certs-h">Languages</p>
-        <p>English · Urdu (native) · German (learning)</p>
       </div>
     </div>
   </div>
@@ -420,6 +449,7 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
+<script src="js/tools.js" defer></script>
 <script src="js/agent.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
