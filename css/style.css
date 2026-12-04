@@ -132,7 +132,7 @@ html:not(.js) .loader{display:none}
 .hn-2{letter-spacing:-.03em;padding:.22em .16em .06em .16em!important;margin:-.22em -.16em 0 -.16em;background:linear-gradient(100deg,var(--accent) 0%,var(--lilac) 35%,var(--coral) 70%,var(--sun) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s ease-in-out infinite alternate;padding-right:.08em}
 @keyframes sheen{to{background-position:100% 0}}
 .hn-word .ch{display:inline-block;will-change:transform}
-.hn-2 .ch{background:inherit;background-size:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;animation:inherit}
+.hn-2 .ch{padding:.2em .14em .05em;margin:-.2em -.14em -.05em;background:inherit;background-size:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;animation:inherit}
 .hero-photo{position:absolute;left:50%;bottom:0;margin:0;z-index:3;height:min(84svh,960px);transform:translateX(-50%);pointer-events:none}
 .hero-photo img{height:100%;width:auto}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22vh;z-index:3;pointer-events:none;background:linear-gradient(rgba(244,242,237,0),var(--paper))}
