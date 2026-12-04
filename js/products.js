@@ -61,7 +61,16 @@
       t.tabIndex = on ? 0 : -1;
       var prog = t.querySelector('.ps-prog'); if (on && prog) { prog.style.display = 'none'; void prog.offsetWidth; prog.style.display = ''; }
     });
-    panels.forEach(function (p, k) { p.classList.toggle('is-active', k === idx); });
+    var n = panels.length;
+    panels.forEach(function (p, k) {
+      p.style.transform = '';
+      p.classList.toggle('is-active', k === idx);
+      p.classList.toggle('is-prev', k === (idx - 1 + n) % n);
+      p.classList.toggle('is-next', k === (idx + 1) % n);
+      p.setAttribute('aria-hidden', k === idx ? 'false' : 'true');
+    });
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === idx); });
+    fitHeight();
     if (focus) tabs[idx].focus();
     var strip = root.querySelector('.ps-tabs');
     if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tabs[idx].offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' });
@@ -82,6 +91,45 @@
     });
   });
   var stage = root.querySelector('.ps-stage');
+  var track = root.querySelector('.ps-track');
+  /* dots + hint (shown on phones) */
+  var dotWrap = document.createElement('div'); dotWrap.className = 'ps-dots'; dotWrap.setAttribute('aria-hidden', 'true');
+  var dots = panels.map(function () { var d = document.createElement('i'); dotWrap.appendChild(d); return d; });
+  var hint = document.createElement('p'); hint.className = 'ps-swipe'; hint.textContent = 'Swipe to see the next product';
+  stage.appendChild(dotWrap); stage.appendChild(hint);
+  function fitHeight() { var a = panels[idx]; if (a) track.style.height = a.offsetHeight + 'px'; }
+  window.addEventListener('resize', fitHeight);
+  window.addEventListener('load', fitHeight);
+
+  /* swipe / drag */
+  var sx = 0, sy = 0, dx = 0, dragging = false, decided = false, horiz = false, moved = false;
+  track.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    sx = e.clientX; sy = e.clientY; dx = 0; dragging = true; decided = false; horiz = false; moved = false;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var mx = e.clientX - sx, my = e.clientY - sy;
+    if (!decided && (Math.abs(mx) > 8 || Math.abs(my) > 8)) { decided = true; horiz = Math.abs(mx) > Math.abs(my); if (horiz) track.classList.add('dragging'); }
+    if (!horiz) return;
+    moved = true; dx = mx;
+    var a = panels[idx], w = track.offsetWidth, k = Math.min(1, Math.abs(dx) / w);
+    a.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / w * 4) + 'deg) scale(' + (1 - k * .06) + ')';
+    var n = panels.length, side = dx < 0 ? panels[(idx + 1) % n] : panels[(idx - 1 + n) % n];
+    side.style.transform = 'translateX(' + ((dx < 0 ? 1 : -1) * (12 - k * 12)) + '%) scale(' + (.88 + k * .12) + ')';
+    side.style.opacity = .55 + k * .45;
+  });
+  function endDrag() {
+    if (!dragging) return; dragging = false;
+    track.classList.remove('dragging');
+    panels.forEach(function (p) { p.style.opacity = ''; });
+    if (horiz && Math.abs(dx) > Math.min(90, track.offsetWidth * .2)) { userPicked = true; show(idx + (dx < 0 ? 1 : -1)); }
+    else panels.forEach(function (p) { p.style.transform = ''; });
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  track.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  track.addEventListener('dragstart', function (e) { e.preventDefault(); });
   stage.addEventListener('mouseenter', function () { hover = true; schedule(); });
   stage.addEventListener('mouseleave', function () { hover = false; schedule(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; schedule(); }, { threshold: .35 }).observe(root);

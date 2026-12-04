@@ -205,15 +205,17 @@
     }
     function place(b, i, first) {
       var g = band(), w = b.offsetWidth, h = b.offsetHeight;
-      var colW = (g.right - g.left) / g.cols;
-      var free = [];
-      for (var c = 0; c < g.cols; c++) if (slot.every(function (q, j) { return j === i || q !== c; }) && (first || c !== slot[i])) free.push(c);
-      var col = first ? Math.round((i + .5) * g.cols / 3 - .5) : free[Math.floor(Math.random() * free.length)];
-      if (col == null) col = i;
-      slot[i] = col;
-      var x = g.left + colW * col + (colW - w) / 2 + (Math.random() - .5) * Math.max(0, colW - w) * .6;
-      var room = Math.max(0, g.bottom - g.top - h);
-      var y = g.top + Math.random() * room;
+      var mobile = window.innerWidth <= 820;
+      var cols = mobile ? 2 : 4, rows = Math.max(1, Math.min(mobile ? 3 : 2, Math.floor((g.bottom - g.top) / (h + 6))));
+      var total = cols * rows, free = [];
+      for (var c = 0; c < total; c++) if (slot.every(function (q, j) { return j === i || q !== c; }) && (first || c !== slot[i])) free.push(c);
+      var pick = first ? [0, cols - 1, total - cols, total - 1, 1, 2][i] : free[Math.floor(Math.random() * free.length)];
+      if (pick == null || pick >= total || (first && slot.indexOf(pick) > -1)) pick = free[0] != null ? free[0] : i % total;
+      slot[i] = pick;
+      var col = pick % cols, row = Math.floor(pick / cols);
+      var colW = (g.right - g.left) / cols, rowH = (g.bottom - g.top) / rows;
+      var x = g.left + colW * col + (colW - w) / 2 + (Math.random() - .5) * Math.max(0, colW - w) * .7;
+      var y = g.top + rowH * row + Math.max(0, rowH - h) * Math.random();
       x = Math.max(10, Math.min(heroEl.clientWidth - w - 10, x));
       b.style.transform = 'translate(' + x.toFixed(0) + 'px,' + y.toFixed(0) + 'px)';
     }
