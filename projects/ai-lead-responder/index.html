@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Lead Responder + Mini CRM: case study · Jawad Yaseen</title>
+<meta name="description" content="A demo build: an n8n workflow scores every website enquiry with an LLM, drafts a personal reply and logs it in a mini CRM. Tested on 12 synthetic leads.">
+<link rel="canonical" href="https://jawadyaseen.vercel.app/projects/ai-lead-responder/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Lead Responder + Mini CRM: case study">
+<meta property="og:description" content="Never miss a lead: AI scoring, drafted replies and a pipeline board, with real test results.">
+<meta property="og:image" content="https://jawadyaseen.vercel.app/img/projects/lr-pipeline.webp">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css?v=19">
+<link rel="stylesheet" href="../../css/blog.css?v=19">
+<style>
+.cs-shot{margin:28px 0;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line-2),0 20px 40px -24px rgba(0,0,0,.3)}
+.cs-shot img{width:100%}
+.cs-cap{margin:-16px 0 28px;font-size:14px;color:var(--ink-3)}
+.cs-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:17px}
+.cs-table td{padding:12px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+.cs-table td:last-child{text-align:right;font-weight:600;padding-left:16px}
+.cs-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.cs-meta span{font-size:13px;font-weight:500;padding:5px 11px;border-radius:980px;background:var(--bg-2)}
+</style>
+</head>
+<body>
+<header class="blog-nav">
+  <a class="nav-logo" href="../../"><span class="nav-name">Jawad Yaseen</span></a>
+  <nav class="links"><a href="../../#work">Projects</a><a href="../../blog/">Blog</a><a href="../../#contact">Contact</a></nav>
+</header>
+<article class="article">
+  <p class="meta">Case study · Lead automation and CRM</p>
+  <h1>AI Lead Responder + Mini CRM</h1>
+  <p class="lead">Every website enquiry is read by AI, scored, answered with a personal draft and dropped into a pipeline board within seconds, so no lead waits until morning.</p>
+  <div class="cs-meta"><span>Demo build, not a client project</span><span>Demo company and leads are synthetic</span><span>n8n · LLM (Groq) · FastAPI · SQLite</span></div>
+
+  <div class="cs-shot"><img src="../../img/projects/lr-pipeline.webp" alt="Mini CRM pipeline board with AI-scored leads" width="1400" height="875" loading="lazy"></div>
+  <p class="cs-cap">The pipeline board: every enquiry arrives scored and tagged hot, warm, cold or spam.</p>
+
+  <h2>The problem</h2>
+  <p>Enquiries arrive after hours and wait until morning; by then the buyer has asked two competitors. Nobody updates the CRM, spam clutters the inbox, and the owner can't see which leads matter.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>An <b>n8n workflow</b> catches every form submission and asks an LLM to score and classify it (hot, warm, cold or spam), then writes a reply that refers to what the person actually wrote.</li>
+    <li>A Code node <b>validates</b> the AI output, so a bad answer can't corrupt the data.</li>
+    <li>A <b>mini CRM</b> shows the pipeline board, each lead's score and reasons, the drafted reply, stage controls and a full activity timeline.</li>
+    <li>Replies are set up to go out by email, and hot leads to trigger a Slack alert.</li>
+  </ul>
+
+  <div class="cs-shot"><img src="../../img/projects/lr-detail.webp" alt="Lead detail with the customer's message, the AI-drafted reply, an 88/100 score with reasons, and an activity timeline" width="1400" height="875" loading="lazy"></div>
+  <p class="cs-cap">One lead: their message, the drafted reply, the AI's score with reasons, and the timeline.</p>
+
+  <h2>Results from a real test run</h2>
+  <p>12 synthetic enquiries, labelled by hand before the run (4 hot, 3 warm, 2 cold, 3 spam).</p>
+  <table class="cs-table">
+    <tr><td>Tier agreement with my labels</td><td>11/12</td></tr>
+    <tr><td>Spam caught</td><td>2/3, with 0 real leads marked spam</td></tr>
+    <tr><td>Form submit → scored lead + drafted reply in the CRM</td><td>median 3.0 s, max 7.0 s</td></tr>
+    <tr><td>Drafted reply length</td><td>median 104 words</td></tr>
+    <tr><td>CRM API tests</td><td>3/3 passing</td></tr>
+  </table>
+  <p>The one miss: a keyboard-mash test entry was marked cold instead of spam. It's harmless (it sits at the bottom of New), but a client version would add a simple gibberish filter.</p>
+
+  <div class="note"><p>Not yet measured: email delivery and the Slack alert. They are built and logged in the timeline, and get measured once the email and Slack accounts are connected. In the screenshots, two hot leads were moved to "Qualified" by hand to show the stage controls.</p></div>
+
+  <h2>What a client version would add</h2>
+  <p>Their own CRM (HubSpot, GoHighLevel or Pipedrive) instead of, or synced with, the mini CRM; their tone of voice and service list in the prompt; a booking link in the reply; WhatsApp alerts; and follow-up sequences for warm leads after two and five days.</p>
+
+  <div class="cta-box">
+    <p>Want every lead answered in minutes?</p>
+    <a class="btn btn-primary" href="mailto:jawadyaseen140@gmail.com?subject=AI%20Lead%20Responder">Talk to me</a>
+  </div>
+
+  <div class="author">
+    <img src="../../img/jawad-headshot.webp" alt="" width="52" height="52">
+    <div><b>Jawad Yaseen</b><span>AI Automation Engineer · Co-Founder and COO, PentaDevs</span></div>
+  </div>
+</article>
+<footer class="blog-foot"><span>© 2026 Jawad Yaseen</span><a class="link" href="../../#work">All projects</a></footer>
+</body>
+</html>

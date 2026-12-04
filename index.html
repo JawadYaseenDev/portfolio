@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/jawad-cut.webp" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=18">
+<link rel="stylesheet" href="css/style.css?v=19">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Jawad Yaseen","jobTitle":"AI Automation Engineer","url":"https://jawadyaseen.vercel.app/","image":"https://jawadyaseen.vercel.app/img/jawad-headshot.webp","email":"mailto:jawadyaseen140@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rahim Yar Khan","addressCountry":"PK"},"alumniOf":"Khwaja Fareed University of Engineering and Information Technology","worksFor":{"@type":"Organization","name":"PentaDevs","url":"https://pentadevs.com"},"knowsAbout":["AI automation","n8n","LLM agents","RAG chatbots","Python","FastAPI","Natural language processing"],"sameAs":["https://www.linkedin.com/in/jawadyaseen","https://github.com/JawadYaseenDev"]}
 </script>
@@ -382,23 +382,23 @@
       </div>
     </article>
 
-    <!-- PLACEHOLDER: update from projects/ai-lead-responder/CASE_STUDY.md -->
-    <article class="proj" data-placeholder="ai-lead-responder">
+    <article class="proj">
       <div class="proj-card">
         <div class="proj-text">
-          <p class="proj-tags">n8n workflow · for agencies</p>
-          <h3>AI Lead Responder</h3>
-          <p class="proj-desc">An n8n workflow that catches every new lead, writes a personal first reply with an LLM, logs the lead in a sheet and alerts the team in Slack, so no enquiry waits overnight.</p>
-          <ul class="proj-stack"><li>n8n</li><li>LLM</li><li>Google Sheets</li><li>Gmail</li><li>Slack</li></ul>
-          <div class="proj-links"><span class="soon">Case study coming soon</span></div>
+          <p class="proj-tags">Lead automation + CRM · demo build</p>
+          <h3>AI Lead Responder + Mini CRM</h3>
+          <p class="proj-desc">An n8n workflow catches every website enquiry, has an LLM score and classify it (hot, warm, cold or spam) and drafts a personal reply. Everything lands in a mini CRM with a pipeline board, the AI's reasons, stage controls and a full activity timeline.</p>
+          <div class="proj-stats">
+            <div><b>11/12</b><span>leads tiered like my labels</span></div>
+            <div><b>0</b><span>real leads marked spam</span></div>
+            <div><b>3.0 s</b><span>median, form to scored lead + reply</span></div>
+          </div>
+          <ul class="proj-stack"><li>n8n</li><li>LLM (Groq)</li><li>FastAPI</li><li>SQLite</li><li>CRM admin panel</li></ul>
+          <div class="proj-links"><a class="link" href="projects/ai-lead-responder/">Read the case study ›</a><span class="soon">Tested on 12 synthetic leads</span></div>
         </div>
-        <div class="proj-visual vis-n8n" aria-hidden="true">
-          <div class="n8-node n8-a">Webhook<small>New lead</small></div>
-          <div class="n8-node n8-b n8-ai">AI agent<small>Draft reply</small></div>
-          <div class="n8-node n8-c">Gmail<small>Send</small></div>
-          <div class="n8-node n8-d">Sheets<small>Log</small></div>
-          <div class="n8-node n8-e">Slack<small>Notify</small></div>
-          <svg class="n8-wires" viewBox="0 0 400 260" preserveAspectRatio="none"><path d="M90 130 C130 130 130 130 170 130"/><path d="M250 130 C290 130 290 50 320 50"/><path d="M250 130 C290 130 290 130 320 130"/><path d="M250 130 C290 130 290 210 320 210"/></svg>
+        <div class="proj-visual vis-shot">
+          <div class="shot-win"><div class="win-bar"><i></i><i></i><i></i><span>Mini CRM · Sales pipeline</span></div><img src="img/projects/lr-pipeline.webp" alt="Mini CRM pipeline board with AI-scored leads in New, Qualified and Spam columns" width="1400" height="875" loading="lazy"></div>
+          <img class="shot-phone" src="img/projects/lr-mobile.webp" alt="A lead with its AI score on a phone" width="415" height="898" loading="lazy">
         </div>
       </div>
     </article>
@@ -631,9 +631,9 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="js/tools.js?v=18" defer></script>
-<script src="js/agent.js?v=18" defer></script>
-<script src="js/products.js?v=18" defer></script>
-<script src="js/main.js?v=18" defer></script>
+<script src="js/tools.js?v=19" defer></script>
+<script src="js/agent.js?v=19" defer></script>
+<script src="js/products.js?v=19" defer></script>
+<script src="js/main.js?v=19" defer></script>
 </body>
 </html>
