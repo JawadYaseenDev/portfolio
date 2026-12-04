@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company Docs Chatbot: case study · Jawad Yaseen</title>
+<meta name="description" content="A demo RAG chatbot that answers only from a company's own documents, cites the exact source and refuses to guess. 20-question evaluation: 16/16 correct, 4/4 refusals, 2.2 s median.">
+<link rel="canonical" href="https://jawadyaseen.vercel.app/projects/company-docs-chatbot/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Company Docs Chatbot: case study">
+<meta property="og:description" content="Answers from your own documents, with sources, and says so when it doesn't know.">
+<meta property="og:image" content="https://jawadyaseen.vercel.app/img/projects/dc-answer.webp">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css?v=20">
+<link rel="stylesheet" href="../../css/blog.css?v=20">
+<style>
+.cs-shot{margin:28px 0;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line-2),0 20px 40px -24px rgba(0,0,0,.3)}
+.cs-shot img{width:100%}
+.cs-cap{margin:-16px 0 28px;font-size:14px;color:var(--ink-3)}
+.cs-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:17px}
+.cs-table td{padding:12px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+.cs-table td:last-child{text-align:right;font-weight:600;padding-left:16px}
+.cs-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.cs-meta span{font-size:13px;font-weight:500;padding:5px 11px;border-radius:980px;background:var(--bg-2)}
+</style>
+</head>
+<body>
+<header class="blog-nav">
+  <a class="nav-logo" href="../../"><span class="nav-name">Jawad Yaseen</span></a>
+  <nav class="links"><a href="../../#work">Projects</a><a href="../../blog/">Blog</a><a href="../../#contact">Contact</a></nav>
+</header>
+<article class="article">
+  <p class="meta">Case study · AI engineering and chat assistants</p>
+  <h1>Company Docs Chatbot</h1>
+  <p class="lead">A website assistant that answers from a company's own documents, shows the exact passage behind every answer, and says so when the documents don't cover a question.</p>
+  <div class="cs-meta"><span>Demo build, not a client project</span><span>Harbor &amp; Pine is a fictional company</span><span>Python · FastAPI · hybrid RAG · LLM (Groq) · JS widget</span></div>
+
+  <div class="cs-shot"><img src="../../img/projects/dc-answer.webp" alt="Chat widget answering whether a tenant can keep a cat, with the pets policy cited as the source" width="1400" height="875" loading="lazy"></div>
+  <p class="cs-cap">An answer with its source: the reader can open the exact passage from the pets policy.</p>
+
+  <h2>The problem</h2>
+  <p>Tenants, customers and new staff ask the same questions again and again, and the answers sit in handbooks and PDFs nobody reads. A generic chatbot guesses and can invent policies, which is worse than no answer.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>Documents are split by section, keeping the document title and heading with each piece.</li>
+    <li>Each question runs through <b>hybrid search</b> (keywords plus meaning), and the top four excerpts go to the LLM.</li>
+    <li>The LLM must answer <b>only from those excerpts</b>, cite them, and say "not in our documents" when they don't cover the question.</li>
+    <li>Every answer shows <b>clickable sources</b> with the exact passage.</li>
+    <li>One <code>&lt;script&gt;</code> line adds the chat bubble to any website, with a rate limit and an input limit so it's safe to put online.</li>
+  </ul>
+
+  <h2>Results from a real evaluation</h2>
+  <p>20 questions: 16 answerable from the documents and 4 deliberately not covered.</p>
+  <table class="cs-table">
+    <tr><td>Right document found (top 4)</td><td>16/16</td></tr>
+    <tr><td>Correct answers with the right source cited</td><td>16/16</td></tr>
+    <tr><td>Correctly says "not in our documents"</td><td>4/4</td></tr>
+    <tr><td>Median response time</td><td>2.2 s</td></tr>
+    <tr><td>Search alone, on a laptop CPU</td><td>7 ms</td></tr>
+  </table>
+  <p>The first grading run said 13/16. All three "failures" were correct answers my checker missed because of unusual spacing characters in the model's output, so I fixed the checker, not the bot, and kept both results.</p>
+
+  <div class="cs-shot"><img src="../../img/projects/dc-notfound.webp" alt="The chatbot replying that the documents don't cover a question instead of guessing" width="1400" height="875" loading="lazy"></div>
+  <p class="cs-cap">When the documents don't cover a question, it says so and points to a person.</p>
+
+  <div class="note"><p>Limits of this test: 20 questions on 5 short documents is a small set. A client rollout would start with 50–100 real questions from their inbox and track the same measures. A public live demo is coming soon.</p></div>
+
+  <h2>What a client version would add</h2>
+  <p>PDF, Word and Google Drive ingestion with automatic re-indexing, WhatsApp and Instagram channels, hand-off to a human inbox, analytics on unanswered questions (to show which documents are missing), and an evaluation set built from their real questions.</p>
+
+  <div class="cta-box">
+    <p>Want a chatbot that answers from your documents?</p>
+    <a class="btn btn-primary" href="mailto:jawadyaseen140@gmail.com?subject=Company%20Docs%20Chatbot">Talk to me</a>
+  </div>
+
+  <div class="author">
+    <img src="../../img/jawad-headshot.webp" alt="" width="52" height="52">
+    <div><b>Jawad Yaseen</b><span>AI Automation Engineer · Co-Founder and COO, PentaDevs</span></div>
+  </div>
+</article>
+<footer class="blog-foot"><span>© 2026 Jawad Yaseen</span><a class="link" href="../../#work">All projects</a></footer>
+</body>
+</html>

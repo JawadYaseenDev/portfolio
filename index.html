@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/jawad-cut.webp" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=19">
+<link rel="stylesheet" href="css/style.css?v=20">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Jawad Yaseen","jobTitle":"AI Automation Engineer","url":"https://jawadyaseen.vercel.app/","image":"https://jawadyaseen.vercel.app/img/jawad-headshot.webp","email":"mailto:jawadyaseen140@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rahim Yar Khan","addressCountry":"PK"},"alumniOf":"Khwaja Fareed University of Engineering and Information Technology","worksFor":{"@type":"Organization","name":"PentaDevs","url":"https://pentadevs.com"},"knowsAbout":["AI automation","n8n","LLM agents","RAG chatbots","Python","FastAPI","Natural language processing"],"sameAs":["https://www.linkedin.com/in/jawadyaseen","https://github.com/JawadYaseenDev"]}
 </script>
@@ -403,20 +403,23 @@
       </div>
     </article>
 
-    <!-- PLACEHOLDER: update from projects/company-docs-chatbot/CASE_STUDY.md + live URL -->
-    <article class="proj" data-placeholder="company-docs-chatbot">
+    <article class="proj">
       <div class="proj-card">
         <div class="proj-text">
-          <p class="proj-tags">RAG chatbot · live demo</p>
+          <p class="proj-tags">RAG chatbot · demo build</p>
           <h3>Company Docs Chatbot</h3>
-          <p class="proj-desc">Upload a company's documents and get a chatbot that answers staff and customer questions from them, citing the source passage. Runs as an embeddable widget.</p>
-          <ul class="proj-stack"><li>Python</li><li>RAG</li><li>Embeddings</li><li>LLM</li><li>Hugging Face</li></ul>
-          <div class="proj-links"><span class="soon">Live demo coming soon</span></div>
+          <p class="proj-desc">A website chatbot that answers only from a company's own documents, shows the exact source passage for every answer, and says "not in our documents" instead of guessing. Hybrid search (keywords plus meaning) finds the right excerpts; one script line adds it to any site.</p>
+          <div class="proj-stats">
+            <div><b>16/16</b><span>correct answers with the right source</span></div>
+            <div><b>4/4</b><span>uncovered questions refused, not guessed</span></div>
+            <div><b>2.2 s</b><span>median response time</span></div>
+          </div>
+          <ul class="proj-stack"><li>Python</li><li>FastAPI</li><li>Hybrid RAG (BM25 + embeddings)</li><li>LLM (Groq)</li><li>JS widget</li></ul>
+          <div class="proj-links"><a class="link" href="projects/company-docs-chatbot/">Read the case study ›</a><span class="soon">20-question evaluation · fictional company</span></div>
         </div>
-        <div class="proj-visual vis-chat" aria-hidden="true">
-          <div class="vc-msg vc-user">What's our refund window for annual plans?</div>
-          <div class="vc-msg vc-bot">Annual plans can be refunded within the window set in your policy document.<span class="vc-src">Source: refund-policy.pdf, page 2</span></div>
-          <div class="vc-typing"><i></i><i></i><i></i></div>
+        <div class="proj-visual vis-shot">
+          <div class="shot-win"><div class="win-bar"><i></i><i></i><i></i><span>Demo site · fictional company</span></div><img src="img/projects/dc-answer.webp" alt="Chat widget answering a tenant question with a clickable source from the pets policy" width="1400" height="875" loading="lazy"></div>
+          <img class="shot-phone" src="img/projects/dc-mobile.webp" alt="The chatbot on a phone" width="415" height="898" loading="lazy">
         </div>
       </div>
     </article>
@@ -631,9 +634,9 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="js/tools.js?v=19" defer></script>
-<script src="js/agent.js?v=19" defer></script>
-<script src="js/products.js?v=19" defer></script>
-<script src="js/main.js?v=19" defer></script>
+<script src="js/tools.js?v=20" defer></script>
+<script src="js/agent.js?v=20" defer></script>
+<script src="js/products.js?v=20" defer></script>
+<script src="js/main.js?v=20" defer></script>
 </body>
 </html>
