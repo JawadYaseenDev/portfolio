@@ -203,8 +203,8 @@
       var out = [], side, k;
       for (side = -1; side <= 1; side += 2) {
         for (k = 0; k < 4; k++) {
-          var off = mobile ? pr.width * .28 + k % 2 * 18 : pr.width * .55 + 30 + (k % 2) * 90;
-          var y = top + h * (mobile ? .16 + k * .13 : .2 + k * .1);
+          var off = mobile ? pr.width * .5 + 8 + k % 2 * 14 : pr.width * .55 + 30 + (k % 2) * 90;
+          var y = top + h * (mobile ? .28 + k * .12 : .2 + k * .1);
           out.push({ x: cx + side * off, y: y, side: side });
         }
       }

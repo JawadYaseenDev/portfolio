@@ -563,11 +563,11 @@ html:not(.js) .loader{display:none}
 .ld-grid{position:absolute;inset:-2px;background-image:linear-gradient(rgba(73,160,214,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(73,160,214,.08) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 50%,#000 10%,transparent 60%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 10%,transparent 60%);animation:gridIn 1.6s var(--ease-out) both}
 @keyframes gridIn{from{opacity:0;transform:scale(1.15)}}
 .ld-mark{position:relative;display:flex;gap:.04em;font-weight:800;font-size:clamp(120px,22vw,240px);line-height:.9;letter-spacing:-.06em;will-change:transform}
-.ld-l{position:relative;display:inline-block;min-width:.62em;text-align:center;background:linear-gradient(180deg,#fff 0%,#CFE6FF 55%,#49A0D6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(73,160,214,.45))}
+.ld-l{position:relative;display:inline-block;min-width:.62em;text-align:center;background:linear-gradient(105deg,#9ECDF0 0%,#5FAEE0 38%,#FFFFFF 50%,#5FAEE0 62%,#2F7FC4 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(73,160,214,.45))}
 .ld-l.scr{background:none;color:#49A0D6;-webkit-text-fill-color:#49A0D6;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;filter:none;opacity:.8}
-.ld-mark::after{content:"";position:absolute;top:-10%;bottom:-10%;width:22%;left:-30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);mix-blend-mode:overlay;transform:skewX(-18deg);opacity:0}
-.loader.sweep .ld-mark::after{animation:sweep .8s var(--ease) forwards}
-@keyframes sweep{0%{left:-30%;opacity:1}100%{left:120%;opacity:1}}
+.loader.sweep .ld-l{animation:shine .9s var(--ease) forwards}
+.loader.sweep .ld-l:nth-child(2){animation-delay:.08s}
+@keyframes shine{to{background-position:0 0}}
 .ld-bar{width:min(220px,50vw);height:2px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
 .ld-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#49A0D6,#fff);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .ld-sub{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
