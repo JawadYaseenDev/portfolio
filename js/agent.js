@@ -16,7 +16,7 @@
       actions: [{ label: 'Open projects', go: '#work' }] },
     { id: 'products', chip: 'What have you built?',
       re: /(products?|built|build any|what.*(made|created)|calling agent|voice|receptionist|crm|computer vision|trucking|dispatch|bots?)/i,
-      text: ['Jawad has built seven AI products: Pickwell (AI calling agent), TravelDesk (calling agent and CRM for travel agencies, live for a US agency), Haulvane (trucking dispatch), Vizzo (computer vision), Kinlo (custom CRM), Sello (selling bots, live) and Outpace (WhatsApp AI agent). Tap one to see it.'],
+      text: ['Jawad has built these AI products: Pickwell (AI calling agent), TravelDesk (calling agent and CRM for travel agencies, live for a US agency), Haulvane (trucking dispatch), Vizzo (computer vision), Kinlo (custom CRM), Sello (selling bots, live) and Outpace (WhatsApp AI agent). Tap one to see it.'],
       actions: [{ label: 'Pickwell', product: 'pickwell' }, { label: 'TravelDesk', product: 'traveldesk' }, { label: 'Haulvane', product: 'haulvane' }, { label: 'Vizzo', product: 'vizzo' }, { label: 'Kinlo', product: 'kinlo' }, { label: 'Sello', product: 'sello' }, { label: 'Outpace', product: 'outpace' }] },
     { id: 'p-pickwell', chip: 'Tell me about Pickwell', re: /pickwell/i, text: ['Pickwell is an AI calling agent. It answers every call 24/7 in your business name, qualifies the caller (need, address, urgency) and books the job into your calendar, with an SMS to the customer and a note to the owner.'], actions: [{ label: 'See Pickwell', product: 'pickwell' }] },
     { id: 'p-traveldesk', chip: 'Tell me about TravelDesk', re: /traveldesk/i, text: ['TravelDesk is a calling agent plus CRM for travel, Umrah and Hajj agencies. It answers package questions around the clock, follows up every lead and tracks bookings from first call to departure. A US travel agency runs on it today.'], actions: [{ label: 'See TravelDesk', product: 'traveldesk' }] },
@@ -136,7 +136,7 @@
   };
 
   Agent.prototype.greet = function () {
-    return this.reply({ text: ['Hi, I\'m Jawad\'s assistant. Ask me about the seven AI products he\'s built, his projects, or how he can help your team.'], actions: [] }, true);
+    return this.reply({ text: ['Hi, I\'m Jawad\'s assistant. Ask me about the AI products he\'s built, his projects, or how he can help your team.'], actions: [] }, true);
   };
 
   Agent.prototype.ask = function (q, it) {

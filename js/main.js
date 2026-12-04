@@ -328,11 +328,11 @@
     gsap.from(revealWords[i], { yPercent: 105, duration: 1, ease: 'power4.out', stagger: .05, scrollTrigger: { trigger: el, start: 'top 88%' } });
   });
   $$('p.reveal, .offer').forEach(function (el) {
-    gsap.from(el, { y: 24, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
+    gsap.from(el, { y: 24, autoAlpha: 0, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
   [['.svc-grid', '.svc'], ['.prod-grid', '.prod'], ['.ww-grid', '.site'], ['.bento', '.bt'], ['.facts', '.fact'], ['.skill-groups', '.sg'], ['.post-grid', '.post-card']].forEach(function (pair) {
     var box = $(pair[0]); if (!box) return;
-    gsap.from($$(pair[1], box), { y: 50, autoAlpha: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: box, start: 'top 85%' } });
+    gsap.from($$(pair[1], box), { y: 50, autoAlpha: 0, duration: 1, stagger: .08, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: box, start: 'top 85%' } });
   });
   $$('.proj-text > *, .timeline li, .certs, .about-intro > p, .research-foot, .contact-btns, .email-copy, .socials').forEach(function (el) {
     gsap.from(el, { y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } });

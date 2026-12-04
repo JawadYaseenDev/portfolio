@@ -66,7 +66,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav.is-scrolled::before{opacity:1}
 .nav.is-hidden{transform:translateY(-100%)}
 .nav>*{position:relative}
-.nav-logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.03em}
 .nav-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:-.04em}
 .nav-links{display:flex;gap:28px}
 .nav-links a{font-size:13px;color:var(--ink);opacity:.8;transition:opacity .2s}
@@ -172,7 +172,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .flow.is-on i::after{animation:packet 1.8s var(--ease) infinite}
 .flow.is-on i:nth-of-type(2)::after{animation-delay:.9s}
 @keyframes packet{0%{left:0;opacity:0}20%,80%{opacity:1}100%{left:calc(100% - 6px);opacity:0}}
-.offer{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(28px,3.6vw,48px);border-radius:var(--r-lg);background:#fff;box-shadow:inset 0 0 0 1px var(--line-2)}
+.offer{margin-top:24px;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(28px,3.6vw,48px);border-radius:var(--r-lg);background:#fff;box-shadow:inset 0 0 0 1px var(--line-2)}
 .offer h3{margin:0 0 6px;font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.03em}
 .offer p{margin:0;color:var(--ink-2);max-width:56ch}
 
@@ -597,7 +597,8 @@ html:not(.js) .loader{display:none}
 .hb-ai{background:linear-gradient(135deg,#49A0D6,#1747C9 55%,#03045E);--sh:rgba(23,71,201,.55)}
 .hb-res{background:linear-gradient(135deg,#F0566A,#C8102E 55%,#7A0A1C);--sh:rgba(200,16,46,.5)}
 .hb-auto{background:linear-gradient(135deg,#3A3A3F,#111114);--sh:rgba(0,0,0,.45)}
-.hb-cof{background:linear-gradient(135deg,#F5C451,#D4A017 50%,#8A6408);color:#2B1D00;--sh:rgba(212,160,23,.55)}
+.hb-cof{background:#fff;color:#03045E;--sh:rgba(3,4,94,.25);box-shadow:0 12px 30px -10px var(--sh),0 0 0 1px rgba(3,4,94,.12)}
+.hb-cof img{width:22px;height:auto}
 .hbadge>*{animation:bobb 3.2s ease-in-out infinite}
 @keyframes bobb{50%{transform:translateY(-2px)}}
 
