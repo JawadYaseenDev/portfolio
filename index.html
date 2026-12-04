@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/jawad-cut.webp" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/style.css?v=18">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Jawad Yaseen","jobTitle":"AI Automation Engineer","url":"https://jawadyaseen.vercel.app/","image":"https://jawadyaseen.vercel.app/img/jawad-headshot.webp","email":"mailto:jawadyaseen140@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rahim Yar Khan","addressCountry":"PK"},"alumniOf":"Khwaja Fareed University of Engineering and Information Technology","worksFor":{"@type":"Organization","name":"PentaDevs","url":"https://pentadevs.com"},"knowsAbout":["AI automation","n8n","LLM agents","RAG chatbots","Python","FastAPI","Natural language processing"],"sameAs":["https://www.linkedin.com/in/jawadyaseen","https://github.com/JawadYaseenDev"]}
 </script>
@@ -361,22 +361,23 @@
 
   <div class="stack">
 
-    <!-- PLACEHOLDER: update from projects/ai-cv-screener/CASE_STUDY.md -->
-    <article class="proj" data-placeholder="ai-cv-screener">
+    <article class="proj">
       <div class="proj-card">
         <div class="proj-text">
-          <p class="proj-tags">AI pipeline · for recruiters</p>
+          <p class="proj-tags">Recruiting automation · demo build</p>
           <h3>AI CV Screener</h3>
-          <p class="proj-desc">Candidates apply through a form and get an automatic acknowledgement. Each CV is parsed, scored against the job by an LLM and ranked with written reasons; the recruiter sees a ranked dashboard and a Google Sheet. Tested on 15 synthetic CVs: 13 of 15 matched hand-set tiers, every shortlisted CV ranked above every reject, about 10 seconds per CV.</p>
-          <ul class="proj-stack"><li>Python</li><li>FastAPI</li><li>LLM</li><li>Apps Script</li><li>Sheets + Gmail</li></ul>
-          <div class="proj-links"><span class="soon">Case study coming soon</span></div>
+          <p class="proj-desc">Candidates apply through a form and get an automatic acknowledgement. Each CV is scored by an LLM against the job with a fixed rubric, and the recruiter gets a ranked shortlist with matched skills, missing must-haves and a short summary for every candidate.</p>
+          <div class="proj-stats">
+            <div><b>13/15</b><span>matched hand-set tiers</span></div>
+            <div><b>100%</b><span>shortlists ranked above rejects</span></div>
+            <div><b>7–10 s</b><span>per CV, free LLM tier</span></div>
+          </div>
+          <ul class="proj-stack"><li>Python</li><li>FastAPI</li><li>LLM (Groq)</li><li>SQLite</li><li>Apps Script</li></ul>
+          <div class="proj-links"><a class="link" href="projects/ai-cv-screener/">Read the case study ›</a><span class="soon">Tested on 15 synthetic CVs</span></div>
         </div>
-        <div class="proj-visual vis-pipeline" aria-hidden="true">
-          <div class="pl-node"><b>1</b>Apply form</div>
-          <div class="pl-node"><b>2</b>Parse CV</div>
-          <div class="pl-node pl-ai"><b>3</b>Score against the job</div>
-          <div class="pl-node"><b>4</b>Rank with reasons</div>
-          <div class="pl-node"><b>5</b>Dashboard + Sheet</div>
+        <div class="proj-visual vis-shot" aria-hidden="false">
+          <div class="shot-win"><div class="win-bar"><i></i><i></i><i></i><span>Recruiter dashboard</span></div><img src="img/projects/cv-dashboard.webp" alt="AI CV Screener recruiter dashboard ranking candidates by score with reasons" width="1400" height="941" loading="lazy"></div>
+          <img class="shot-phone" src="img/projects/cv-dashboard-mobile.webp" alt="The same dashboard on a phone" width="415" height="900" loading="lazy">
         </div>
       </div>
     </article>
@@ -630,9 +631,9 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="js/tools.js?v=17" defer></script>
-<script src="js/agent.js?v=17" defer></script>
-<script src="js/products.js?v=17" defer></script>
-<script src="js/main.js?v=17" defer></script>
+<script src="js/tools.js?v=18" defer></script>
+<script src="js/agent.js?v=18" defer></script>
+<script src="js/products.js?v=18" defer></script>
+<script src="js/main.js?v=18" defer></script>
 </body>
 </html>
