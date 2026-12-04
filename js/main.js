@@ -189,7 +189,65 @@
 
   var loader = $('.loader');
 
+  /* ---------- hopping hero badges ---------- */
+  var badgesStarted = false;
+  function startBadges() {
+    if (badgesStarted) return; badgesStarted = true;
+    var heroEl = $('.hero'), photo = $('.hero-photo'), badges = $$('.hbadge');
+    if (!badges.length) return;
+    var pos = [];
+    function anchors() {
+      var hr = heroEl.getBoundingClientRect(), pr = photo.getBoundingClientRect();
+      var W = hr.width, mobile = window.innerWidth <= 820;
+      var cx = pr.left - hr.left + pr.width / 2, top = pr.top - hr.top, h = pr.height;
+      var out = [], side, k;
+      for (side = -1; side <= 1; side += 2) {
+        for (k = 0; k < 4; k++) {
+          var off = mobile ? pr.width * .28 + k % 2 * 18 : pr.width * .55 + 30 + (k % 2) * 90;
+          var y = top + h * (mobile ? .16 + k * .13 : .2 + k * .1);
+          out.push({ x: cx + side * off, y: y, side: side });
+        }
+      }
+      return { list: out, W: W };
+    }
+    function place(b, i, first) {
+      var a = anchors(), w = b.offsetWidth;
+      var options = a.list.filter(function (p) {
+        if (i === 0 && p.side > 0 && first) return false;
+        if (i === 1 && p.side < 0 && first) return false;
+        return pos.every(function (q, j) { return j === i || !q || Math.abs(q.x - p.x) > 60 || Math.abs(q.y - p.y) > 50; });
+      });
+      var p = options[Math.floor(Math.random() * options.length)] || a.list[i];
+      var x = p.side < 0 ? p.x - w : p.x;
+      x = Math.max(10, Math.min(a.W - w - 10, x));
+      pos[i] = p;
+      b.style.transform = 'translate(' + x.toFixed(0) + 'px,' + p.y.toFixed(0) + 'px)';
+    }
+    badges.forEach(function (b, i) { b.style.transition = 'none'; place(b, i, true); void b.offsetWidth; b.style.transition = ''; setTimeout(function () { b.classList.add('on'); }, i * 220); });
+    if (reduce) return;
+    var n = 0;
+    setInterval(function () {
+      if (document.hidden || window.scrollY > window.innerHeight) return;
+      var i = n++ % badges.length; place(badges[i], i, false);
+    }, 2200);
+    window.addEventListener('resize', function () { badges.forEach(function (b, i) { place(b, i, true); }); });
+  }
+
+  /* ---------- services: live visuals + spotlight ---------- */
+  $$('.svc').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var svIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-on', e.isIntersecting); }); }, { threshold: .25 });
+    $$('.svc').forEach(function (c) { svIO.observe(c); });
+  } else $$('.svc').forEach(function (c) { c.classList.add('is-on'); });
+
   if (!hasGsap) {
+    startBadges();
     if (loader) loader.remove();
     if (agent) agent.greet();
     window.addEventListener('scroll', function () { dock(window.scrollY > window.innerHeight * .8 && window.innerWidth > 820); }, { passive: true });
@@ -214,17 +272,47 @@
     var p2 = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     return Promise.race([Promise.all([p1, p2]), new Promise(function (r) { setTimeout(r, 1800); })]);
   }
-  var minTime = new Promise(function (r) { setTimeout(r, reduce ? 0 : 450); });
+  var visited = false;
+  try { visited = sessionStorage.getItem('jy-intro') === '1'; sessionStorage.setItem('jy-intro', '1'); } catch (e) {}
 
-  Promise.all([ready(), minTime]).then(function () {
+  /* JY intro: letters decode from code glyphs, light sweep, then zoom through */
+  function intro() {
+    return new Promise(function (resolve) {
+      var letters = $$('.ld-l', loader), bar = $('.ld-bar i', loader), txt = $('.ld-text', loader);
+      var finals = ['J', 'Y'], glyphs = '01<>/{}[]#$%&*+=?ABCDEFGHKLMNPQRSTUVXZ';
+      var total = visited || reduce ? 250 : 1250, start = performance.now(), skipped = false;
+      var words = ['initialising', 'loading models', 'connecting tools', 'ready'];
+      loader.addEventListener('click', function () { skipped = true; });
+      document.addEventListener('keydown', function () { skipped = true; }, { once: true });
+      (function step(now) {
+        var t = Math.min(1, (now - start) / total);
+        if (skipped) t = 1;
+        letters.forEach(function (l, i) {
+          var settle = .55 + i * .35;
+          if (t >= settle || t === 1) { l.textContent = finals[i]; l.classList.remove('scr'); }
+          else { l.textContent = glyphs[Math.floor(Math.random() * glyphs.length)]; l.classList.add('scr'); }
+        });
+        bar.style.transform = 'scaleX(' + t + ')';
+        txt.textContent = words[Math.min(words.length - 1, Math.floor(t * words.length))];
+        if (t < 1) setTimeout(function () { requestAnimationFrame(step); }, 45);
+        else resolve(skipped);
+      })(start);
+    });
+  }
+
+  Promise.all([ready(), intro()]).then(function (res) {
+    var fast = visited || reduce || res[1];
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.to(loader, { autoAlpha: 0, duration: .45, ease: 'power2.inOut' })
+    if (!fast) tl.add(function () { loader.classList.add('sweep'); }).to({}, { duration: .55 });
+    tl.to('.ld-bar, .ld-sub, .ld-skip', { autoAlpha: 0, duration: .25 })
+      .to('.ld-mark', { scale: fast ? 6 : 16, duration: fast ? .5 : .9, ease: 'power3.in' }, '<')
+      .to(loader, { autoAlpha: 0, duration: .45, ease: 'power2.inOut' }, fast ? '-=.3' : '-=.45')
       .set(loader, { display: 'none' })
-      .to('.hn-word', { yPercent: 0, autoAlpha: 1, duration: 1.1, stagger: .1 }, '-=.15')
+      .to('.hn-word', { yPercent: 0, autoAlpha: 1, duration: 1.1, stagger: .1 }, '-=.25')
       .to('.hero-photo img', { y: 0, autoAlpha: 1, duration: 1.1 }, '<.1')
       .to(['.orbit-rings', '.tool'], { autoAlpha: 1, duration: .8, stagger: .03, clearProps: 'opacity,visibility' }, '<.3')
       .to(['.hero-intro', '.agent-slot'], { y: 0, autoAlpha: 1, duration: .9, stagger: .08 }, '<.1')
-      .add(function () { if (agent) agent.greet(); }, '-=.4');
+      .add(function () { if (agent) agent.greet(); startBadges(); }, '-=.4');
   });
 
   /* ---------- scroll ---------- */
