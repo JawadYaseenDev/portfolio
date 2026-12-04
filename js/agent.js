@@ -14,10 +14,17 @@
       re: /(projects?|portfolio|demos?|examples?|github|case stud|(your|his) work|show me)/i,
       text: ['Five projects with code: an AI CV Screener, an n8n AI Lead Responder, a Company Docs Chatbot, News-Narrative (bias detection for Pakistani news) and EduPath (a Flutter and FastAPI guidance app with 95 tests).'],
       actions: [{ label: 'Open projects', go: '#work' }] },
-    { id: 'products', chip: 'What products have you built?',
-      re: /(products?|pickwell|traveldesk|haulvane|vizzo|kinlo|sello|outpace|calling agent|voice|receptionist|crm|computer vision|trucking|dispatch)/i,
-      text: ['At PentaDevs, Jawad leads a line of seven AI systems: Pickwell (AI calling agent), TravelDesk (calling agent and CRM for travel agencies, running for a US agency), Haulvane (trucking dispatch), Vizzo (computer vision), Kinlo (custom CRM), Sello (selling bots for Telegram, WhatsApp and Discord) and Outpace (WhatsApp AI agent).'],
-      actions: [{ label: 'See products', go: '#products' }] },
+    { id: 'products', chip: 'What have you built?',
+      re: /(products?|built|build any|what.*(made|created)|calling agent|voice|receptionist|crm|computer vision|trucking|dispatch|bots?)/i,
+      text: ['Jawad has built seven AI products: Pickwell (AI calling agent), TravelDesk (calling agent and CRM for travel agencies, live for a US agency), Haulvane (trucking dispatch), Vizzo (computer vision), Kinlo (custom CRM), Sello (selling bots, live) and Outpace (WhatsApp AI agent). Tap one to see it.'],
+      actions: [{ label: 'Pickwell', product: 'pickwell' }, { label: 'TravelDesk', product: 'traveldesk' }, { label: 'Haulvane', product: 'haulvane' }, { label: 'Vizzo', product: 'vizzo' }, { label: 'Kinlo', product: 'kinlo' }, { label: 'Sello', product: 'sello' }, { label: 'Outpace', product: 'outpace' }] },
+    { id: 'p-pickwell', chip: 'Tell me about Pickwell', re: /pickwell/i, text: ['Pickwell is an AI calling agent. It answers every call 24/7 in your business name, qualifies the caller (need, address, urgency) and books the job into your calendar, with an SMS to the customer and a note to the owner.'], actions: [{ label: 'See Pickwell', product: 'pickwell' }] },
+    { id: 'p-traveldesk', chip: 'Tell me about TravelDesk', re: /traveldesk/i, text: ['TravelDesk is a calling agent plus CRM for travel, Umrah and Hajj agencies. It answers package questions around the clock, follows up every lead and tracks bookings from first call to departure. A US travel agency runs on it today.'], actions: [{ label: 'See TravelDesk', product: 'traveldesk' }] },
+    { id: 'p-haulvane', chip: 'Tell me about Haulvane', re: /haulvane/i, text: ['Haulvane automates trucking dispatch. It reads load emails and rate confirmations, drafts the dispatch for one-tap approval, and keeps drivers and brokers updated.'], actions: [{ label: 'See Haulvane', product: 'haulvane' }] },
+    { id: 'p-vizzo', chip: 'Tell me about Vizzo', re: /vizzo/i, text: ['Vizzo is computer vision on the cameras you already have. It counts stock, spots empty shelves, checks safety gear and sends alerts to your phone or Slack.'], actions: [{ label: 'See Vizzo', product: 'vizzo' }] },
+    { id: 'p-kinlo', chip: 'Tell me about Kinlo', re: /kinlo/i, text: ['Kinlo is a custom CRM built around your own stages and reports. AI logs every call, email and form, and reminds the team what comes next.'], actions: [{ label: 'See Kinlo', product: 'kinlo' }] },
+    { id: 'p-sello', chip: 'Tell me about Sello', re: /sello/i, text: ['Sello is a live product: white-label bots that sell products, run paid memberships and take payments inside Telegram, WhatsApp and Discord.'], actions: [{ label: 'See Sello', product: 'sello' }] },
+    { id: 'p-outpace', chip: 'Tell me about Outpace', re: /outpace/i, text: ['Outpace is an AI agent on your WhatsApp Business number. It replies in seconds, answers from your own information, books appointments and hands over to a person when needed.'], actions: [{ label: 'See Outpace', product: 'outpace' }] },
     { id: 'trial', chip: 'Can you automate a task for us?',
       re: /(trial|for free|free (week|task)|task for|try (you|him)|test (you|him)|first week|pilot|hire|start)/i,
       text: ['Yes. Name one task that eats your team\'s week. Jawad will automate it in his first week, free, so you can see it running before you decide anything.'],
@@ -69,8 +76,8 @@
     actions: [{ label: 'Email Jawad', href: MAIL }]
   };
 
-  var CHIP_ORDER = ['build', 'projects', 'trial', 'products', 'hours', 'price', 'process', 'research', 'cv', 'experience', 'stack', 'contact'];
-  var MATCH_ORDER = ['cv', 'research', 'products', 'price', 'process', 'trial', 'education', 'blog', 'hours', 'projects', 'stack', 'experience', 'build', 'contact'];
+  var CHIP_ORDER = ['products', 'build', 'projects', 'trial', 'hours', 'price', 'process', 'research', 'cv', 'experience', 'stack', 'contact'];
+  var MATCH_ORDER = ['cv', 'p-pickwell', 'p-traveldesk', 'p-haulvane', 'p-vizzo', 'p-kinlo', 'p-sello', 'p-outpace', 'research', 'products', 'price', 'process', 'trial', 'education', 'blog', 'hours', 'projects', 'stack', 'experience', 'build', 'contact'];
 
   function pkTime() {
     try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }).format(new Date()); }
@@ -162,7 +169,10 @@
       var acts = document.createElement('div'); acts.className = 'msg-actions';
       it.actions.forEach(function (a, i) {
         var x;
-        if (a.go) {
+        if (a.product) {
+          x = document.createElement('button'); x.type = 'button';
+          x.addEventListener('click', function () { if (window.openProduct) window.openProduct(a.product); });
+        } else if (a.go) {
           x = document.createElement('button'); x.type = 'button';
           x.addEventListener('click', function () { if (window.goTo) window.goTo(a.go); else location.hash = a.go; });
         } else {

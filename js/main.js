@@ -84,6 +84,7 @@
   var lenis = null;
   if (window.Lenis && !reduce) {
     lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    window.__lenis = lenis;
     if (hasGsap) {
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
