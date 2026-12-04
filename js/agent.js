@@ -22,7 +22,7 @@
     },
     {
       id: 'trial', chip: 'Can you automate a task for us?',
-      re: /(trial|free|task for|try (you|him)|test (you|him)|first week|pilot|hire|start)/i,
+      re: /(trial|for free|free (week|task)|task for|try (you|him)|test (you|him)|first week|pilot|hire|start)/i,
       steps: ['checking the offer'],
       text: ['Yes. Name one task that eats your week. In his first week Jawad automates it for free, so you can judge the work before paying anything.'],
       actions: [{ label: 'Name your task', href: MAIL }]
@@ -93,7 +93,7 @@
   }
   window.pkTime = pkTime;
 
-  var MATCH_ORDER = ['cv', 'trial', 'research', 'education', 'hours', 'projects', 'stack', 'experience', 'build', 'contact'];
+  var MATCH_ORDER = ['cv', 'research', 'trial', 'education', 'hours', 'projects', 'stack', 'experience', 'build', 'contact'];
   function match(q) {
     for (var i = 0; i < MATCH_ORDER.length; i++) { var it = byId(MATCH_ORDER[i]); if (it.re.test(q)) return it; }
     return FALLBACK;

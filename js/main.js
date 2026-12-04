@@ -162,7 +162,7 @@
     var cur = $('.cursor'), dot = $('.cursor-dot'), ring = $('.cursor-ring'), label = $('.cursor-ring em');
     var dx = gsap.quickTo(dot, 'x', { duration: .08 }), dy = gsap.quickTo(dot, 'y', { duration: .08 });
     var rx = gsap.quickTo(ring, 'x', { duration: .45, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: .45, ease: 'power3' });
-    window.addEventListener('mousemove', function (e) { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    window.addEventListener('mousemove', function (e) { cur.classList.add('is-ready'); dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
     $$('.site').forEach(function (s) { if (s.tagName === 'A') s.setAttribute('data-cursor', 'Visit'); });
     document.addEventListener('mouseover', function (e) {
       var lab = e.target.closest('[data-cursor]');
