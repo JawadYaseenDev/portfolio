@@ -193,7 +193,7 @@
   var badgesStarted = false;
   function startBadges() {
     if (badgesStarted) return; badgesStarted = true;
-    var heroEl = $('.hero'), photo = $('.hero-photo'), badges = $$('.hbadge');
+    var heroEl = $('.hero'), photo = $('.hero-photo'), badges = $$('.hbadge').filter(function (b) { return getComputedStyle(b).display !== 'none'; });
     if (!badges.length) return;
     var slot = [];
     function band() {
@@ -334,7 +334,7 @@
     var box = $(pair[0]); if (!box) return;
     gsap.from($$(pair[1], box), { y: 50, autoAlpha: 0, duration: 1, stagger: .08, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: box, start: 'top 85%' } });
   });
-  $$('.proj-text > *, .timeline li, .certs, .about-intro > p, .research-foot, .contact-btns, .email-copy, .socials').forEach(function (el) {
+  $$('.proj-text > *, .timeline li, .certs, .about-intro > p, .research-foot').forEach(function (el) {
     gsap.from(el, { y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
   });
 

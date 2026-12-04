@@ -8,7 +8,7 @@
   var INTENTS = [
     { id: 'build', chip: 'What do you build?',
       re: /(what.*(do|build|make|offer)|services?|help (us|me)|automat(e|ion)s?\b|workflows?)/i,
-      text: ['Jawad builds AI workflows, agents and chatbots for small teams: instant replies to new leads, CV screening, chatbots that answer from your own documents, and n8n or Python automations that connect your tools.'],
+      text: ['Five services: Business Automation (instant lead replies, follow-ups, missed-call text-back, recruiting automation), CRM Systems (HubSpot and GoHighLevel set up with AI inside), AI Chat Assistants (WhatsApp, Instagram and website), AI Engineering (RAG and agents with evaluation and guardrails) and Custom Software and AI Web Apps.'],
       actions: [{ label: 'See services', go: '#services' }, { label: 'Book a call', href: MAIL }] },
     { id: 'projects', chip: 'Show me projects',
       re: /(projects?|portfolio|demos?|examples?|github|case stud|(your|his) work|show me)/i,
