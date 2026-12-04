@@ -721,3 +721,13 @@ html:not(.js) .loader{display:none}
   .hb-auto{display:none!important}
   .ps-tabs{mask-image:linear-gradient(90deg,#000 80%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent)}
 }
+.svc .svc-k{margin:24px 0 4px;color:var(--blue);font-size:14px;font-weight:600}
+.tg{position:static;display:inline-block;margin-top:5px}
+.chart{flex:none;height:74px}
+.sv-crm{height:auto;min-height:230px}
+@media (max-width:560px){
+  .sv-crm .d2,.sv-crm .d4{display:none}
+  .sv-crm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 12px 44px}
+  .dl{padding:8px}
+  .crm-logos span:nth-child(n+3){display:none}
+}
