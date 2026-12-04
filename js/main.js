@@ -195,33 +195,27 @@
     if (badgesStarted) return; badgesStarted = true;
     var heroEl = $('.hero'), photo = $('.hero-photo'), badges = $$('.hbadge');
     if (!badges.length) return;
-    var pos = [];
-    function anchors() {
-      var hr = heroEl.getBoundingClientRect(), pr = photo.getBoundingClientRect();
-      var W = hr.width, mobile = window.innerWidth <= 820;
-      var cx = pr.left - hr.left + pr.width / 2, top = pr.top - hr.top, h = pr.height;
-      var out = [], side, k;
-      for (side = -1; side <= 1; side += 2) {
-        for (k = 0; k < 4; k++) {
-          var off = mobile ? pr.width * .5 + 8 + k % 2 * 14 : pr.width * .55 + 30 + (k % 2) * 90;
-          var y = top + h * (mobile ? .28 + k * .12 : .2 + k * .1);
-          out.push({ x: cx + side * off, y: y, side: side });
-        }
-      }
-      return { list: out, W: W };
+    var slot = [];
+    function band() {
+      var hr = heroEl.getBoundingClientRect(), nr = $('.hero-name').getBoundingClientRect();
+      var navH = NAV(), mobile = window.innerWidth <= 820;
+      var top = navH + (mobile ? 6 : 14), bottom = nr.top - hr.top + (mobile ? 2 : 10);
+      var left = Math.max(12, nr.left - hr.left + nr.width * (mobile ? 0 : .08)), right = Math.min(hr.width - 12, nr.right - hr.left - nr.width * (mobile ? 0 : .08));
+      return { top: top, bottom: Math.max(bottom, top + 44), left: left, right: right, cols: mobile ? 3 : 5 };
     }
     function place(b, i, first) {
-      var a = anchors(), w = b.offsetWidth;
-      var options = a.list.filter(function (p) {
-        if (i === 0 && p.side > 0 && first) return false;
-        if (i === 1 && p.side < 0 && first) return false;
-        return pos.every(function (q, j) { return j === i || !q || Math.abs(q.x - p.x) > 60 || Math.abs(q.y - p.y) > 50; });
-      });
-      var p = options[Math.floor(Math.random() * options.length)] || a.list[i];
-      var x = p.side < 0 ? p.x - w : p.x;
-      x = Math.max(10, Math.min(a.W - w - 10, x));
-      pos[i] = p;
-      b.style.transform = 'translate(' + x.toFixed(0) + 'px,' + p.y.toFixed(0) + 'px)';
+      var g = band(), w = b.offsetWidth, h = b.offsetHeight;
+      var colW = (g.right - g.left) / g.cols;
+      var free = [];
+      for (var c = 0; c < g.cols; c++) if (slot.every(function (q, j) { return j === i || q !== c; }) && (first || c !== slot[i])) free.push(c);
+      var col = first ? Math.round((i + .5) * g.cols / 3 - .5) : free[Math.floor(Math.random() * free.length)];
+      if (col == null) col = i;
+      slot[i] = col;
+      var x = g.left + colW * col + (colW - w) / 2 + (Math.random() - .5) * Math.max(0, colW - w) * .6;
+      var room = Math.max(0, g.bottom - g.top - h);
+      var y = g.top + Math.random() * room;
+      x = Math.max(10, Math.min(heroEl.clientWidth - w - 10, x));
+      b.style.transform = 'translate(' + x.toFixed(0) + 'px,' + y.toFixed(0) + 'px)';
     }
     badges.forEach(function (b, i) { b.style.transition = 'none'; place(b, i, true); void b.offsetWidth; b.style.transition = ''; setTimeout(function () { b.classList.add('on'); }, i * 220); });
     if (reduce) return;

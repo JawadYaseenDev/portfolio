@@ -93,7 +93,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tool svg{width:50%;height:50%}
 .tool b{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);white-space:nowrap;font-size:12px;font-weight:500;background:var(--ink);color:#fff;padding:5px 9px;border-radius:8px;opacity:0;transition:opacity .2s,transform .2s var(--ease);pointer-events:none}
 .tool:hover b{opacity:1;transform:translate(-50%,0)}
-.hero-name{position:absolute;left:0;right:0;top:calc(var(--nav-h) + 4vh);margin:0;z-index:1;text-align:center;font-weight:700;font-size:clamp(64px,14vw,230px);line-height:.9;letter-spacing:-.055em;pointer-events:none;white-space:nowrap;color:var(--ink)}
+.hero-name{position:absolute;left:0;right:0;top:calc(var(--nav-h) + 4vh + 58px);margin:0;z-index:1;text-align:center;font-weight:700;font-size:clamp(64px,14vw,230px);line-height:.9;letter-spacing:-.055em;pointer-events:none;white-space:nowrap;color:var(--ink)}
 .hn-word{display:inline-block}
 .hero-photo{position:absolute;left:50%;bottom:0;margin:0;z-index:3;height:min(82svh,940px);transform:translateX(-50%);pointer-events:none}
 .hero-photo img{height:100%;width:auto}
@@ -327,7 +327,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .nav-cta{display:none}
   .nav-burger{display:block}
   .hero{min-height:auto;display:flex;flex-direction:column;padding-top:calc(var(--nav-h) + 28px)}
-  .hero-name{position:relative;top:auto;display:flex;flex-direction:column;align-items:center;font-size:clamp(72px,23vw,190px);line-height:.86}
+  .hero-name{position:relative;top:auto;margin-top:86px;display:flex;flex-direction:column;align-items:center;font-size:clamp(72px,23vw,190px);line-height:.86}
   .hero-photo{position:relative;left:auto;transform:none;z-index:3;height:min(64svh,540px);margin:-9vw auto 0;align-self:center}
   .hero-intro{position:relative;left:auto;bottom:auto;width:auto;margin:-48px var(--gut) 0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:22px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
   .hero-lede{font-size:24px}
