@@ -1,4 +1,4 @@
-/* Jawad's portfolio agent: scripted answers built only from his real profile. */
+/* Site assistant: answers built only from Jawad's real profile. */
 (function () {
   'use strict';
 
@@ -6,99 +6,83 @@
   var MAIL = 'mailto:jawadyaseen140@gmail.com?subject=Call%20request&body=Hi%20Jawad%2C%20I%27d%20like%20a%2015-minute%20call%20about%3A%20';
 
   var INTENTS = [
-    {
-      id: 'build', chip: 'What do you build?',
-      re: /(what.*(do|build|make|offer)|services?|help (us|me)|automat(e|ion)s?\b|agents?|chatbots?|workflows?)/i,
-      steps: ['reading services.md', 'matching 4 services'],
-      text: ['Jawad builds AI workflows, agents and chatbots for small teams: instant lead replies, CV screening, chatbots that answer from your own documents, and n8n or Python glue between your tools.'],
-      actions: [{ label: 'See services', go: '#services' }, { label: 'Book a call', href: MAIL }]
-    },
-    {
-      id: 'projects', chip: 'Show me projects',
+    { id: 'build', chip: 'What do you build?',
+      re: /(what.*(do|build|make|offer)|services?|help (us|me)|automat(e|ion)s?\b|workflows?)/i,
+      text: ['Jawad builds AI workflows, agents and chatbots for small teams: instant replies to new leads, CV screening, chatbots that answer from your own documents, and n8n or Python automations that connect your tools.'],
+      actions: [{ label: 'See services', go: '#services' }, { label: 'Book a call', href: MAIL }] },
+    { id: 'projects', chip: 'Show me projects',
       re: /(projects?|portfolio|demos?|examples?|github|case stud|(your|his) work|show me)/i,
-      steps: ['searching projects/', 'found 5 projects'],
-      text: ['Five working projects: an AI CV Screener, an n8n AI Lead Responder, a Company Docs Chatbot, News-Narrative (bias detection for Pakistani news) and EduPath (a Flutter + FastAPI guidance app with 95 tests).'],
-      actions: [{ label: 'Open projects', go: '#work' }]
-    },
-    {
-      id: 'trial', chip: 'Can you automate a task for us?',
+      text: ['Five projects with code: an AI CV Screener, an n8n AI Lead Responder, a Company Docs Chatbot, News-Narrative (bias detection for Pakistani news) and EduPath (a Flutter and FastAPI guidance app with 95 tests).'],
+      actions: [{ label: 'Open projects', go: '#work' }] },
+    { id: 'products', chip: 'What products have you built?',
+      re: /(products?|pickwell|traveldesk|haulvane|vizzo|kinlo|sello|outpace|calling agent|voice|receptionist|crm|computer vision|trucking|dispatch)/i,
+      text: ['At PentaDevs, Jawad leads a line of seven AI systems: Pickwell (AI calling agent), TravelDesk (calling agent and CRM for travel agencies, running for a US agency), Haulvane (trucking dispatch), Vizzo (computer vision), Kinlo (custom CRM), Sello (selling bots for Telegram, WhatsApp and Discord) and Outpace (WhatsApp AI agent).'],
+      actions: [{ label: 'See products', go: '#products' }] },
+    { id: 'trial', chip: 'Can you automate a task for us?',
       re: /(trial|for free|free (week|task)|task for|try (you|him)|test (you|him)|first week|pilot|hire|start)/i,
-      steps: ['checking the offer'],
-      text: ['Yes. Name one task that eats your week. In his first week Jawad automates it for free, so you can judge the work before paying anything.'],
-      actions: [{ label: 'Name your task', href: MAIL }]
-    },
-    {
-      id: 'hours', chip: 'Do you work US or UK hours?',
+      text: ['Yes. Name one task that eats your team\'s week. Jawad will automate it in his first week, free, so you can see it running before you decide anything.'],
+      actions: [{ label: 'Name your task', href: MAIL }] },
+    { id: 'process', chip: 'How do you work?',
+      re: /(process|how (do|does|would) (you|he) work|approach|steps|timeline|how long|deliver)/i,
+      text: ['Four steps: a short call to understand the task, a written plan with the tools involved, a working first version you can test on real data, then fixes and a handover so your team can run it.'],
+      actions: [{ label: 'Book a call', href: MAIL }] },
+    { id: 'price', chip: 'What does it cost?',
+      re: /(price|pricing|cost|rate|budget|charge|fee|how much|salary|pay)/i,
+      text: ['It depends on the task and whether it\'s a role or a project. Jawad is open to full-time, part-time or contract work, and the first task is free so you can judge the work first. Tell him what you need and he\'ll reply with a clear number.'],
+      actions: [{ label: 'Ask Jawad', href: MAIL }] },
+    { id: 'hours', chip: 'Do you work US or UK hours?',
       re: /(hours?|time ?zones?|\bremote\b|availab|where.*(based|live|from)|located|location|full.?time|part.?time|contract|\bus\b.*(time|shift)|\buk\b)/i,
-      steps: ['checking calendar'],
-      text: function () { return ['Yes. Jawad is in Rahim Yar Khan, Pakistan (UTC+5, it\'s ' + pkTime() + ' there now) and works US or UK hours. He\'s open to remote full-time, part-time or contract work.']; },
-      actions: [{ label: 'Contact', go: '#contact' }]
-    },
-    {
-      id: 'experience', chip: 'What\'s your experience?',
-      re: /(experience|background|pentadevs|company|career|job|intern|years?|team|lead)/i,
-      steps: ['reading cv.pdf'],
-      text: ['Co-Founder and COO of PentaDevs since 2025: he leads 4+ developers and has delivered 8+ client projects, including sites for the Diyanet Center of America and Cambridge Central Mosque. Before that he was an AI/ML intern (CNN/RNN models, evaluation workflows).'],
-      actions: [{ label: 'Client work', go: '#clients' }, { label: 'About', go: '#about' }]
-    },
-    {
-      id: 'stack', chip: 'Which tools do you use?',
-      re: /(stack|tools?|skills?|tech|python|n8n|zapier|langchain|rag|llm|openai|framework|languages?)/i,
-      steps: ['loading toolbelt'],
-      text: ['Python, LLMs, RAG, LangChain and agents on the AI side; n8n, Zapier and REST APIs for automation; FastAPI, Flask and SQL for backends; plus Flutter, JavaScript, WordPress and Shopify.'],
-      actions: [{ label: 'Full toolbelt', go: '#skills' }]
-    },
-    {
-      id: 'research', chip: 'I\'m a researcher',
-      re: /(research|professor|lab|paper|urdu|nlp|phd|academic|university|siegen|dataset)/i,
-      steps: ['opening research notes'],
-      text: ['Jawad is a native Urdu speaker who built News-Narrative, an NLP system for bias and framing in Pakistani news. He\'d like to support research remotely: Urdu datasets, replications, evaluation scripts, annotation and demos.'],
-      actions: [{ label: 'Research fit', go: '#research' }]
-    },
-    {
-      id: 'education', chip: 'Education?',
-      re: /(education|degree|study|studied|graduat|cgpa|gpa|kfueit|bs\b|certificat|ibm)/i,
-      steps: ['reading cv.pdf'],
-      text: ['BS Computer Science at KFUEIT (2022–2026), CGPA 3.62/4.00, with a Merit Scholarship. Certificates include IBM Machine Learning with Python and IBM Deep Learning with Keras; the IBM AI Engineering certificate is in progress.'],
-      actions: [{ label: 'Download CV', href: CV, download: true }]
-    },
-    {
-      id: 'cv', chip: 'Send me the CV',
-      re: /(cv|resume|résumé|pdf|download)/i,
-      steps: ['fetching cv.pdf'],
-      text: ['Here it is: one page, PDF.'],
-      actions: [{ label: 'Download CV', href: CV, download: true }]
-    },
-    {
-      id: 'contact', chip: 'How do I reach you?',
-      re: /(contact|email|reach|\bcall\b|meet|book|talk|linkedin|phone|whatsapp|hello|\bhi\b|\bhey\b)/i,
-      steps: ['opening inbox'],
-      text: ['Email jawadyaseen140@gmail.com, or book a 15-minute call and he\'ll reply with times in your time zone.'],
-      actions: [{ label: 'Book a call', href: MAIL }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jawadyaseen', ext: true }]
-    }
+      text: function () { return ['Yes. Jawad is based in Rahim Yar Khan, Pakistan (UTC+5, it\'s ' + pkTime() + ' there now) and works US or UK hours, fully remote.']; },
+      actions: [{ label: 'Contact', go: '#contact' }] },
+    { id: 'experience', chip: 'What\'s your experience?',
+      re: /(experience|background|career|job|intern|years?|team|lead|founder|coo)/i,
+      text: ['Co-Founder and COO of PentaDevs since 2025: he leads 4+ developers, has delivered 8+ client projects and runs the company\'s AI product line. Before that he was an AI/ML intern working on CNN and RNN models and evaluation workflows.'],
+      actions: [{ label: 'About Jawad', go: '#about' }] },
+    { id: 'stack', chip: 'Which tools do you use?',
+      re: /(stack|tools?|skills?|tech|python|n8n|zapier|langchain|rag|llm|openai|framework|flutter)/i,
+      text: ['Python, LLMs, RAG, LangChain and agents on the AI side; n8n, Zapier and REST APIs for automation; FastAPI, Flask and SQL for backends; Flutter, JavaScript, WordPress and Shopify for apps and sites.'],
+      actions: [{ label: 'Full toolbelt', go: '#skills' }] },
+    { id: 'research', chip: 'I\'m a researcher',
+      re: /(research|professor|lab|paper|urdu|nlp|phd|academic|university|dataset)/i,
+      text: ['Jawad is a native Urdu speaker who built News-Narrative, an NLP system for bias and framing in Pakistani news. He\'d like to support a lab remotely with Urdu datasets, replications, evaluation scripts and demos.'],
+      actions: [{ label: 'Research fit', go: '#research' }] },
+    { id: 'education', chip: 'Education?',
+      re: /(education|degree|study|studied|graduat|cgpa|gpa|kfueit|certificat|ibm)/i,
+      text: ['BS Computer Science at KFUEIT (2022–2026), CGPA 3.62/4.00, with a Merit Scholarship. Certificates include IBM Machine Learning with Python and IBM Deep Learning with Keras.'],
+      actions: [{ label: 'Download CV', href: CV, download: true }] },
+    { id: 'blog', chip: 'Do you write?',
+      re: /(blog|article|write|writing|posts?)/i,
+      text: ['Yes, short practical guides on automation, such as how an AI lead responder works in n8n.'],
+      actions: [{ label: 'Read the blog', href: 'blog/' }] },
+    { id: 'cv', chip: 'Send me the CV',
+      re: /(\bcv\b|resume|résumé|pdf|download)/i,
+      text: ['Here it is, one page as a PDF.'],
+      actions: [{ label: 'Download CV', href: CV, download: true }] },
+    { id: 'contact', chip: 'How do I reach you?',
+      re: /(contact|email|reach|\bcall\b|meet|book|talk|linkedin|phone|whatsapp|hello|\bhi\b|\bhey\b|salam)/i,
+      text: ['Email jawadyaseen140@gmail.com or book a 15-minute call. He replies within a day, in your time zone.'],
+      actions: [{ label: 'Book a call', href: MAIL }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jawadyaseen', ext: true }] }
   ];
 
   var FALLBACK = {
-    steps: ['searching profile'],
-    text: ['I\'m a small scripted agent, so I only know Jawad\'s CV and projects. Try one of the suggestions, or ask him directly; he replies fast.'],
+    text: ['I can answer questions about Jawad\'s services, projects, products, experience and availability. For anything else, he\'s happy to reply directly.'],
     actions: [{ label: 'Email Jawad', href: MAIL }]
   };
 
-  var CHIP_ORDER = ['build', 'projects', 'trial', 'hours', 'research', 'cv'];
+  var CHIP_ORDER = ['build', 'projects', 'trial', 'products', 'hours', 'price', 'process', 'research', 'cv', 'experience', 'stack', 'contact'];
+  var MATCH_ORDER = ['cv', 'research', 'products', 'price', 'process', 'trial', 'education', 'blog', 'hours', 'projects', 'stack', 'experience', 'build', 'contact'];
 
   function pkTime() {
-    try {
-      return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }).format(new Date());
-    } catch (e) { return ''; }
+    try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }).format(new Date()); }
+    catch (e) { return ''; }
   }
   window.pkTime = pkTime;
 
-  var MATCH_ORDER = ['cv', 'research', 'trial', 'education', 'hours', 'projects', 'stack', 'experience', 'build', 'contact'];
+  function byId(id) { for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i].id === id) return INTENTS[i]; }
   function match(q) {
-    for (var i = 0; i < MATCH_ORDER.length; i++) { var it = byId(MATCH_ORDER[i]); if (it.re.test(q)) return it; }
+    for (var i = 0; i < MATCH_ORDER.length; i++) { var it = byId(MATCH_ORDER[i]); if (it && it.re.test(q)) return it; }
     return FALLBACK;
   }
-  function byId(id) { for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i].id === id) return INTENTS[i]; }
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
@@ -125,10 +109,9 @@
   Agent.prototype.renderChips = function () {
     var self = this;
     this.chips.innerHTML = '';
-    CHIP_ORDER.concat(['experience', 'stack', 'education', 'contact']).forEach(function (id) {
-      if (self.asked[id]) return;
+    CHIP_ORDER.forEach(function (id) {
+      if (self.asked[id] || self.chips.children.length >= 5) return;
       var it = byId(id);
-      if (!it || self.chips.children.length >= 5) return;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'chip'; b.textContent = it.chip;
       b.addEventListener('click', function () { if (!self.busy) self.ask(it.chip, it); });
@@ -137,7 +120,6 @@
   };
 
   Agent.prototype.scroll = function () { this.log.scrollTop = this.log.scrollHeight; };
-
   Agent.prototype.add = function (cls, html) {
     var el = document.createElement('div');
     el.className = 'msg ' + cls;
@@ -147,9 +129,7 @@
   };
 
   Agent.prototype.greet = function () {
-    var self = this;
-    var it = { steps: [], text: ['Hi, I\'m Jawad\'s agent. Ask me anything about his work, or tap a question below.'], actions: [] };
-    return self.reply(it, true);
+    return this.reply({ text: ['Hi, I\'m Jawad\'s assistant. Ask me about his work, or pick a question below.'], actions: [] }, true);
   };
 
   Agent.prototype.ask = function (q, it) {
@@ -163,16 +143,8 @@
     var self = this;
     self.busy = true;
     var el = self.add('msg-bot', '<span class="typing"><i></i><i></i><i></i></span>');
-    await wait(quiet ? 500 : 650);
+    await wait(quiet ? 500 : 700 + Math.random() * 300);
     el.innerHTML = '';
-    if (it.steps && it.steps.length && !quiet) {
-      var st = document.createElement('div'); st.className = 'steps'; el.appendChild(st);
-      for (var i = 0; i < it.steps.length; i++) {
-        var s = document.createElement('span'); s.textContent = it.steps[i]; st.appendChild(s); self.scroll();
-        await wait(380 + Math.random() * 260);
-        s.classList.add('done');
-      }
-    } else { await wait(quiet ? 200 : 350); }
     var paras = typeof it.text === 'function' ? it.text() : it.text;
     for (var p = 0; p < paras.length; p++) {
       var para = document.createElement('p'); el.appendChild(para);
@@ -181,14 +153,14 @@
       para.appendChild(caret);
       for (var w = 0; w < words.length; w++) {
         caret.insertAdjacentText('beforebegin', (w ? ' ' : '') + words[w]);
-        if (w % 3 === 0) self.scroll();
-        await wait(22 + Math.random() * 28);
+        if (w % 4 === 0) self.scroll();
+        await wait(16 + Math.random() * 18);
       }
       caret.remove();
     }
     if (it.actions && it.actions.length) {
       var acts = document.createElement('div'); acts.className = 'msg-actions';
-      it.actions.forEach(function (a) {
+      it.actions.forEach(function (a, i) {
         var x;
         if (a.go) {
           x = document.createElement('button'); x.type = 'button';
@@ -198,7 +170,8 @@
           if (a.download) x.setAttribute('download', '');
           if (a.ext) { x.target = '_blank'; x.rel = 'noopener'; }
         }
-        x.textContent = a.label + (a.go ? ' ↓' : ' →');
+        x.textContent = a.label;
+        x.style.animationDelay = (i * .08) + 's';
         acts.appendChild(x);
       });
       el.appendChild(acts);

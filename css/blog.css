@@ -1,0 +1,24 @@
+.blog-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 var(--gut);background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.blog-nav .links{display:flex;gap:22px;font-size:14px}
+.blog-nav .links a{color:var(--ink-2)}
+.blog-nav .links a:hover{color:var(--ink)}
+.blog-hero{padding:clamp(64px,10vw,120px) 0 clamp(40px,6vw,64px)}
+.blog-list{display:grid;gap:20px;padding-bottom:clamp(80px,10vw,140px)}
+.article{max-width:720px;margin:0 auto;padding:clamp(56px,8vw,96px) var(--gut) clamp(80px,10vw,140px)}
+.article .meta{color:var(--ink-3);font-size:15px;font-weight:500;margin:0 0 14px}
+.article h1{margin:0 0 20px;font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-.035em;font-weight:700}
+.article .lead{font-size:clamp(20px,2vw,23px);line-height:1.45;color:var(--ink-2);font-weight:500;letter-spacing:-.015em;margin:0 0 40px}
+.article h2{margin:48px 0 14px;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.025em;line-height:1.2;font-weight:700}
+.article p,.article li{font-size:18px;line-height:1.65;color:#333336}
+.article ul,.article ol{padding-left:22px}
+.article li{margin:6px 0}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--bg-2);padding:2px 6px;border-radius:6px}
+.article .note{padding:20px 22px;border-radius:18px;background:var(--bg-2);margin:28px 0}
+.article .note p{margin:0;font-size:17px}
+.author{display:flex;align-items:center;gap:14px;margin:56px 0 0;padding-top:28px;border-top:1px solid var(--line-2)}
+.author img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%}
+.author b{display:block;font-weight:600}
+.author span{color:var(--ink-2);font-size:15px}
+.cta-box{margin-top:40px;padding:28px;border-radius:24px;background:var(--bg-2);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta-box p{margin:0;font-size:18px;font-weight:600;color:var(--ink)}
+.blog-foot{border-top:1px solid var(--line);padding:22px var(--gut);color:var(--ink-3);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}

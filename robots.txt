@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jawadyaseen.vercel.app/sitemap.xml

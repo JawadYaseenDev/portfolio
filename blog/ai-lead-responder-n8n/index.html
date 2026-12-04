@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an AI lead responder works in n8n, step by step · Jawad Yaseen</title>
+<meta name="description" content="A step-by-step look at an n8n workflow that replies to every new lead in minutes with an LLM, logs it in a sheet and alerts the team, with a person kept in the loop.">
+<link rel="canonical" href="https://jawadyaseen.vercel.app/blog/ai-lead-responder-n8n/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How an AI lead responder works in n8n, step by step">
+<meta property="og:description" content="Trigger, AI draft, checks, and where a person stays in the loop.">
+<meta property="og:image" content="https://jawadyaseen.vercel.app/img/og.jpg">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css?v=7">
+<link rel="stylesheet" href="../../css/blog.css?v=7">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How an AI lead responder works in n8n, step by step","datePublished":"2026-12-05","author":{"@type":"Person","name":"Jawad Yaseen","url":"https://jawadyaseen.vercel.app/"},"mainEntityOfPage":"https://jawadyaseen.vercel.app/blog/ai-lead-responder-n8n/"}
+</script>
+</head>
+<body>
+<header class="blog-nav">
+  <a class="nav-logo" href="../../"><span class="nav-mark">JY</span><span class="nav-name">Jawad Yaseen</span></a>
+  <nav class="links"><a href="../">Blog</a><a href="../../#work">Projects</a><a href="../../#contact">Contact</a></nav>
+</header>
+<article class="article">
+  <p class="meta">5 December 2026 · Guide · 6 min read</p>
+  <h1>How an AI lead responder works in n8n, step by step</h1>
+  <p class="lead">When a new enquiry waits overnight, it often goes to whoever replied first. Here is how a small n8n workflow answers every lead in minutes, without sending anything a person wouldn't approve.</p>
+
+  <h2>The idea in one sentence</h2>
+  <p>A new lead arrives, an LLM drafts a short personal reply using your own information, the workflow checks it, sends it (or queues it for approval), logs the lead and tells the team.</p>
+
+  <h2>1. Catch every lead in one place</h2>
+  <p>Leads arrive from different places: a website form, a booking page, an email inbox. The first node is a <code>Webhook</code> or an email trigger that turns each of them into the same simple record: name, email, message, source and time.</p>
+  <p>Normalising early matters. Every later step can trust that the fields exist, which makes the workflow far easier to debug.</p>
+
+  <h2>2. Give the model your facts, not freedom</h2>
+  <p>The quality of the reply depends on what the model is allowed to say. Instead of a vague prompt, pass it a short brief: what you sell, your prices or price ranges, your opening hours, your booking link and your tone. Then ask it for a reply of three to five sentences that answers the lead's actual question and ends with one clear next step.</p>
+  <div class="note"><p>Rule of thumb: if a fact isn't in the brief, the reply shouldn't contain it. Tell the model to say "I'll confirm that for you" rather than guess.</p></div>
+
+  <h2>3. Check before sending</h2>
+  <p>A few cheap checks catch most problems before a customer sees them:</p>
+  <ul>
+    <li>Is the reply in the same language as the enquiry?</li>
+    <li>Does it mention a price, date or promise that isn't in the brief?</li>
+    <li>Is the lead spam, a job application or a supplier pitch rather than a customer?</li>
+  </ul>
+  <p>A second, small LLM call can classify the lead and grade the draft. Anything uncertain goes to a person instead of being sent.</p>
+
+  <h2>4. Send, or ask a person first</h2>
+  <p>Many teams start with approval mode: the draft lands in Slack or email with "Send" and "Edit" buttons. Once the team trusts the drafts for common questions, those can go out automatically while unusual ones still wait for a person.</p>
+
+  <h2>5. Log everything</h2>
+  <p>Every lead and reply is written to a Google Sheet or CRM with its source, time and status. That log is what lets you see response times, which sources bring real customers, and which questions keep coming up.</p>
+
+  <h2>6. Tell the team</h2>
+  <p>The last step posts a short summary in Slack: who the lead is, what they asked and what was sent. Nobody has to watch an inbox, and nobody is surprised when the customer replies.</p>
+
+  <h2>What it costs to run</h2>
+  <p>n8n can be self-hosted or used in the cloud, and a short reply from a small LLM costs a fraction of a cent. For most small teams, the real cost is the setup time, which is why the brief in step 2 is worth writing carefully.</p>
+
+  <div class="cta-box">
+    <p>Want this running on your leads?</p>
+    <a class="btn btn-primary" href="mailto:jawadyaseen140@gmail.com?subject=AI%20lead%20responder">Talk to me</a>
+  </div>
+
+  <div class="author">
+    <img src="../../img/jawad-headshot.webp" alt="" width="52" height="52">
+    <div><b>Jawad Yaseen</b><span>AI Automation Engineer · Co-Founder and COO, PentaDevs</span></div>
+  </div>
+</article>
+<footer class="blog-foot"><span>© 2026 Jawad Yaseen</span><a class="link" href="../">All articles</a></footer>
+</body>
+</html>
