@@ -129,12 +129,12 @@ html:not(.js) .loader{display:none}
 .tool:hover b{opacity:1;transform:translate(-50%,0)}
 .hero-name{position:absolute;left:0;right:0;top:calc(var(--nav-h) + 3vh);margin:0;z-index:1;display:flex;justify-content:center;gap:.18em;font-weight:500;font-size:clamp(64px,15.5vw,260px);line-height:.86;letter-spacing:-.065em;pointer-events:none;white-space:nowrap}
 .hn-word{display:inline-block}
-.hn-2{letter-spacing:-.03em;background:linear-gradient(100deg,var(--accent) 0%,var(--lilac) 35%,var(--coral) 70%,var(--sun) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s ease-in-out infinite alternate;padding-right:.08em}
+.hn-2{letter-spacing:-.03em;padding:.08em .12em .06em .1em!important;margin:-.08em -.12em 0 -.1em;background:linear-gradient(100deg,var(--accent) 0%,var(--lilac) 35%,var(--coral) 70%,var(--sun) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s ease-in-out infinite alternate;padding-right:.08em}
 @keyframes sheen{to{background-position:100% 0}}
 .hn-word .ch{display:inline-block;will-change:transform}
 .hn-2 .ch{background:inherit;background-size:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;animation:inherit}
 .hero-photo{position:absolute;left:50%;bottom:0;margin:0;z-index:3;height:min(84svh,960px);transform:translateX(-50%);pointer-events:none}
-.hero-photo img{height:100%;width:auto;filter:drop-shadow(0 30px 40px rgba(14,14,16,.18));-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.hero-photo img{height:100%;width:auto;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .hero-meta{position:absolute;z-index:5;left:var(--gut);right:var(--gut);top:calc(var(--nav-h) + 3vh + clamp(64px,15.5vw,260px)*.95);display:flex;justify-content:space-between;font-size:14px;color:var(--ink-2)}
 .status{display:inline-flex;align-items:center;gap:8px}
 .status{padding:6px 12px 6px 10px;border-radius:999px;background:var(--mint-2);color:#0B6B4E;font-weight:500}
