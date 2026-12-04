@@ -1,5 +1,9 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/projects/docs-chatbot", "destination": "/projects/company-docs-chatbot/", "permanent": true },
+    { "source": "/projects/docs-chatbot/", "destination": "/projects/company-docs-chatbot/", "permanent": true }
+  ],
   "headers": [
     { "source": "/(img|vendor)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
     { "source": "/(css|js)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
