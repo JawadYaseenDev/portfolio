@@ -12,7 +12,7 @@
       actions: [{ label: 'See services', go: '#services' }, { label: 'Book a 30-min call', href: 'https://calendly.com/jawadyaseen140/30min', ext: true }] },
     { id: 'projects', chip: 'Show me projects',
       re: /(projects?|portfolio|demos?|examples?|github|case stud|(your|his) work|show me)/i,
-      text: ['Five projects, all with code on GitHub: an AI CV Screener (13 of 15 CVs tiered correctly), an AI Lead Responder with a mini CRM (11 of 12 leads, about 3 seconds each), a Company Docs Chatbot (16 of 16 answers with the right source), News-Narrative (bias detection for Pakistani news) and EduPath (a Flutter and FastAPI app with 95 tests).'],
+      text: ['Five projects, all with code on GitHub: an AI CV Screener (12 to 13 of 15 CVs tiered correctly across three runs), an AI Lead Responder with a mini CRM (11 of 12 leads tiered correctly, reply email sent in a median 6.1 seconds), a Company Docs Chatbot (16 of 16 answers with the right source), News-Narrative (bias detection for Pakistani news) and EduPath (a Flutter and FastAPI app with 95 tests).'],
       actions: [{ label: 'Open projects', go: '#work' }, { label: 'CV Screener', href: 'projects/ai-cv-screener/' }, { label: 'Lead Responder', href: 'projects/ai-lead-responder/' }, { label: 'Docs Chatbot', href: 'projects/company-docs-chatbot/' }] },
     { id: 'products', chip: 'What have you built?',
       re: /(products?|built|build any|what.*(made|created)|calling agent|voice|receptionist|crm|computer vision|trucking|dispatch|bots?)/i,

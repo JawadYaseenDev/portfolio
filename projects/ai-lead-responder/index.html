@@ -50,7 +50,7 @@
     <li>An <b>n8n workflow</b> catches every form submission and asks an LLM to score and classify it (hot, warm, cold or spam), then writes a reply that refers to what the person actually wrote.</li>
     <li>A Code node <b>validates</b> the AI output, so a bad answer can't corrupt the data.</li>
     <li>A <b>mini CRM</b> shows the pipeline board, each lead's score and reasons, the drafted reply, stage controls and a full activity timeline.</li>
-    <li>Replies are set up to go out by email, and hot leads to trigger a Slack alert.</li>
+    <li>Replies go out by email, and hot leads are set up to trigger a Slack alert.</li>
   </ul>
 
   <div class="cs-shot"><img src="../../img/projects/lr-detail.webp" alt="Lead detail with the customer's message, the AI-drafted reply, an 88/100 score with reasons, and an activity timeline" width="1400" height="875" loading="lazy"></div>
@@ -61,13 +61,15 @@
   <table class="cs-table">
     <tr><td>Tier agreement with my labels</td><td>11/12</td></tr>
     <tr><td>Spam caught</td><td>2/3, with 0 real leads marked spam</td></tr>
-    <tr><td>Form submit → scored lead + drafted reply in the CRM</td><td>median 3.0 s, max 7.0 s</td></tr>
-    <tr><td>Drafted reply length</td><td>median 104 words</td></tr>
+    <tr><td>Form submit → scored lead + drafted reply in the CRM</td><td>median 5.6 s, max 8.9 s</td></tr>
+    <tr><td>Form submit → reply email sent</td><td>median 6.1 s, max 8.9 s</td></tr>
+    <tr><td>Reply emails sent to non-spam leads (demo mode, to my own inbox)</td><td>10/10</td></tr>
+    <tr><td>Drafted reply length</td><td>median 99 words</td></tr>
     <tr><td>CRM API tests</td><td>3/3 passing</td></tr>
   </table>
-  <p>The one miss: a keyboard-mash test entry was marked cold instead of spam. It's harmless (it sits at the bottom of New), but a client version would add a simple gibberish filter.</p>
+  <p>The one miss: a keyboard-mash test entry was marked cold instead of spam, so it also got a reply. It sits at the bottom of the board, but a client version would add a simple gibberish filter.</p>
 
-  <div class="note"><p>Not yet measured: email delivery and the Slack alert. They are built and logged in the timeline, and get measured once the email and Slack accounts are connected. In the screenshots, two hot leads were moved to "Qualified" by hand to show the stage controls.</p></div>
+  <div class="note"><p>Email sending was tested live on 5 December 2026, with every email redirected to my own inbox. Not yet measured: the Slack alert. The screenshots are from the earlier run on 4 December, and two hot leads were moved to "Qualified" by hand to show the stage controls.</p></div>
 
   <h2>What a client version would add</h2>
   <p>Their own CRM (HubSpot, GoHighLevel or Pipedrive) instead of, or synced with, the mini CRM; their tone of voice and service list in the prompt; a booking link in the reply; WhatsApp alerts; and follow-up sequences for warm leads after two and five days.</p>
