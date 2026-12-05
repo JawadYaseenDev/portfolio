@@ -93,7 +93,13 @@
       (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
     }
   }
-  $$('.agent-log, .agent-chips').forEach(function (el) { el.setAttribute('data-lenis-prevent', ''); });
+  /* the chat log keeps the wheel only while it can still scroll that way; otherwise the page scrolls */
+  $$('.agent-log').forEach(function (el) {
+    el.addEventListener('wheel', function (e) {
+      var room = e.deltaY < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1;
+      el.toggleAttribute('data-lenis-prevent', room);
+    }, { passive: true });
+  });
 
   function goTo(sel) {
     var el = typeof sel === 'string' ? $(sel) : sel;
@@ -252,6 +258,7 @@
   }
 
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   /* ---------- intro ---------- */
   var revealEls = $$('h2.reveal, p.reveal').filter(function (el) { return el.tagName === 'H2'; });
@@ -314,33 +321,43 @@
 
   /* ---------- scroll ---------- */
   var mm = gsap.matchMedia();
-  mm.add('(max-width: 820px)', function () {
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.svc5 .svc'));
-    function pin() {
-      cards.forEach(function (c) {
-        var room = window.innerHeight - c.offsetHeight - 12;
-        c.style.top = Math.min(NAV() + 14, room) + 'px';
-      });
+  /* sticky cards taller than the screen pin higher up, so their bottom can still be read.
+     Phone address bars resize the window mid-scroll, so small height changes are ignored. */
+  function pinCards(cards, gap) {
+    var w = 0, h = 0;
+    function pin(force) {
+      if (force !== true && window.innerWidth === w && Math.abs(window.innerHeight - h) < 150) return;
+      w = window.innerWidth; h = window.innerHeight;
+      cards.forEach(function (c) { c.style.top = Math.min(NAV() + gap, h - c.offsetHeight - 12) + 'px'; });
     }
-    pin();
-    window.addEventListener('resize', pin);
-    window.addEventListener('load', pin);
+    function onResize() { pin(); }
+    function onLoad() { pin(true); }
+    pin(true);
+    window.addEventListener('resize', onResize);
+    window.addEventListener('load', onLoad);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onLoad);
+    return function () { cards.forEach(function (c) { c.style.top = ''; }); window.removeEventListener('resize', onResize); window.removeEventListener('load', onLoad); };
+  }
+  mm.add('(max-width: 820px)', function () {
+    var cards = $$('.svc5 .svc');
+    var unpin = pinCards(cards, 14);
     cards.forEach(function (c, i) {
       var next = cards[i + 1]; if (!next) return;
       gsap.fromTo(c, { scale: 1, filter: 'brightness(1)' }, { scale: .92, filter: 'brightness(.9)', ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top ' + (NAV() + 14), scrub: true } });
     });
-    return function () { cards.forEach(function (c) { c.style.top = ''; }); window.removeEventListener('resize', pin); };
+    return unpin;
   });
 
   mm.add('(min-width: 821px)', function () {
     gsap.to('.hero-name', { yPercent: -25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     ScrollTrigger.create({ trigger: '.hero', start: 'bottom 35%', onEnter: function () { dock(true); }, onLeaveBack: function () { dock(false); } });
     var projs = $$('.proj');
+    var unpin = pinCards(projs, 24);
     projs.forEach(function (p, i) {
       var next = projs[i + 1]; if (!next) return;
       gsap.fromTo($('.proj-card', p), { scale: 1, filter: 'brightness(1)' }, { scale: .94, filter: 'brightness(.93)', ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top ' + (NAV() + 24), scrub: true } });
     });
-    return function () { dock(false); };
+    return function () { unpin(); dock(false); };
   });
 
   revealEls.forEach(function (el, i) {

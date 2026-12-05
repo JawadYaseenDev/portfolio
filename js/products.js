@@ -97,9 +97,20 @@
   var dots = panels.map(function () { var d = document.createElement('i'); dotWrap.appendChild(d); return d; });
   var hint = document.createElement('p'); hint.className = 'ps-swipe'; hint.textContent = 'Swipe to see the next product';
   stage.appendChild(dotWrap); stage.appendChild(hint);
-  function fitHeight() { var a = panels[idx]; if (a) track.style.height = a.offsetHeight + 'px'; }
-  window.addEventListener('resize', fitHeight);
-  window.addEventListener('load', fitHeight);
+  /* one height for every card, so the page never shifts while the cards auto-advance */
+  var fitW = 0;
+  function fitHeight(force) {
+    if (force !== true && track.offsetWidth === fitW) return;
+    fitW = track.offsetWidth;
+    panels.forEach(function (p) { p.style.minHeight = ''; });
+    var h = Math.max.apply(null, panels.map(function (p) { return p.offsetHeight; }));
+    panels.forEach(function (p) { p.style.minHeight = h + 'px'; });
+    track.style.height = h + 'px';
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
+  window.addEventListener('resize', function () { fitHeight(); });
+  window.addEventListener('load', function () { fitHeight(true); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitHeight(true); });
 
   /* swipe / drag */
   var sx = 0, sy = 0, dx = 0, dragging = false, decided = false, horiz = false, moved = false;
