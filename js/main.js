@@ -270,6 +270,7 @@
   }
   var visited = false;
   try { visited = sessionStorage.getItem('jy-intro') === '1'; sessionStorage.setItem('jy-intro', '1'); } catch (e) {}
+  if (/[?&]nointro\b/.test(location.search)) visited = true;
 
   /* JY intro: letters decode from code glyphs, light sweep, then zoom through */
   function intro() {
