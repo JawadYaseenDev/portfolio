@@ -316,10 +316,20 @@
   var mm = gsap.matchMedia();
   mm.add('(max-width: 820px)', function () {
     var cards = Array.prototype.slice.call(document.querySelectorAll('.svc5 .svc'));
+    function pin() {
+      cards.forEach(function (c) {
+        var room = window.innerHeight - c.offsetHeight - 12;
+        c.style.top = Math.min(NAV() + 14, room) + 'px';
+      });
+    }
+    pin();
+    window.addEventListener('resize', pin);
+    window.addEventListener('load', pin);
     cards.forEach(function (c, i) {
       var next = cards[i + 1]; if (!next) return;
       gsap.fromTo(c, { scale: 1, filter: 'brightness(1)' }, { scale: .92, filter: 'brightness(.9)', ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top ' + (NAV() + 14), scrub: true } });
     });
+    return function () { cards.forEach(function (c) { c.style.top = ''; }); window.removeEventListener('resize', pin); };
   });
 
   mm.add('(min-width: 821px)', function () {
