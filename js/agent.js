@@ -3,7 +3,7 @@
   'use strict';
 
   var CV = 'files/Jawad_Yaseen_CV.pdf';
-  var MAIL = 'mailto:jawadyaseen140@gmail.com?subject=Call%20request&body=Hi%20Jawad%2C%20I%27d%20like%20a%2015-minute%20call%20about%3A%20';
+  var MAIL = 'mailto:jawadyaseen140@gmail.com?subject=Call%20request&body=Hi%20Jawad%2C%20I%27d%20like%20to%20talk%20about%3A%20';
 
   var INTENTS = [
     { id: 'build', chip: 'What do you build?',
