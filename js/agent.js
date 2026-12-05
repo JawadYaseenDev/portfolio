@@ -8,11 +8,11 @@
   var INTENTS = [
     { id: 'build', chip: 'What do you build?',
       re: /(what.*(do|build|make|offer)|services?|help (us|me)|automat(e|ion)s?\b|workflows?)/i,
-      text: ['Five services: Business Automation (instant lead replies, follow-ups, missed-call text-back, recruiting automation), CRM Systems (HubSpot and GoHighLevel set up with AI inside), AI Chat Assistants (WhatsApp, Instagram and website), AI Engineering (RAG and agents with evaluation and guardrails) and Custom Software and AI Web Apps.'],
+      text: ['Five services: CRM Systems (HubSpot and GoHighLevel set up with intelligence inside), Custom Software and AI Web Apps, AI Engineering (agents, RAG with evaluation, computer vision, fine-tuning), Business Automation (instant lead replies, follow-ups, missed-call text-back) and AI Chat Assistants on WhatsApp, Instagram and your website.'],
       actions: [{ label: 'See services', go: '#services' }, { label: 'Book a call', href: MAIL }] },
     { id: 'projects', chip: 'Show me projects',
       re: /(projects?|portfolio|demos?|examples?|github|case stud|(your|his) work|show me)/i,
-      text: ['Five projects, all tested and open on GitHub: an AI CV Screener (13 of 15 CVs tiered correctly), an AI Lead Responder with a mini CRM (11 of 12 leads, about 3 seconds each), a Company Docs Chatbot (16 of 16 answers with the right source), News-Narrative (bias detection for Pakistani news) and EduPath (a Flutter and FastAPI app with 95 tests).'],
+      text: ['Five projects, all with code on GitHub: an AI CV Screener (13 of 15 CVs tiered correctly), an AI Lead Responder with a mini CRM (11 of 12 leads, about 3 seconds each), a Company Docs Chatbot (16 of 16 answers with the right source), News-Narrative (bias detection for Pakistani news) and EduPath (a Flutter and FastAPI app with 95 tests).'],
       actions: [{ label: 'Open projects', go: '#work' }, { label: 'CV Screener', href: 'projects/ai-cv-screener/' }, { label: 'Lead Responder', href: 'projects/ai-lead-responder/' }, { label: 'Docs Chatbot', href: 'projects/company-docs-chatbot/' }] },
     { id: 'products', chip: 'What have you built?',
       re: /(products?|built|build any|what.*(made|created)|calling agent|voice|receptionist|crm|computer vision|trucking|dispatch|bots?)/i,
