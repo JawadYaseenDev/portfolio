@@ -9,7 +9,7 @@
     { id: 'build', chip: 'What do you build?',
       re: /(what.*(do|build|make|offer)|services?|help (us|me)|automat(e|ion)s?\b|workflows?)/i,
       text: ['Five services: CRM Systems (HubSpot and GoHighLevel set up with intelligence inside), Custom Software and AI Web Apps, AI Engineering (agents, RAG with evaluation, computer vision, fine-tuning), Business Automation (instant lead replies, follow-ups, missed-call text-back) and AI Chat Assistants on WhatsApp, Instagram and your website.'],
-      actions: [{ label: 'See services', go: '#services' }, { label: 'Book a call', href: MAIL }] },
+      actions: [{ label: 'See services', go: '#services' }, { label: 'Book a 30-min call', href: 'https://calendly.com/jawadyaseen140/30min', ext: true }] },
     { id: 'projects', chip: 'Show me projects',
       re: /(projects?|portfolio|demos?|examples?|github|case stud|(your|his) work|show me)/i,
       text: ['Five projects, all with code on GitHub: an AI CV Screener (13 of 15 CVs tiered correctly), an AI Lead Responder with a mini CRM (11 of 12 leads, about 3 seconds each), a Company Docs Chatbot (16 of 16 answers with the right source), News-Narrative (bias detection for Pakistani news) and EduPath (a Flutter and FastAPI app with 95 tests).'],
@@ -32,7 +32,7 @@
     { id: 'process', chip: 'How do you work?',
       re: /(process|how (do|does|would) (you|he) work|approach|steps|timeline|how long|deliver)/i,
       text: ['Four steps: a short call to understand the task, a written plan with the tools involved, a working first version you can test on real data, then fixes and a handover so your team can run it.'],
-      actions: [{ label: 'Book a call', href: MAIL }] },
+      actions: [{ label: 'Book a 30-min call', href: 'https://calendly.com/jawadyaseen140/30min', ext: true }] },
     { id: 'price', chip: 'What does it cost?',
       re: /(price|pricing|cost|rate|budget|charge|fee|how much|salary|pay)/i,
       text: ['It depends on the task and whether it\'s a role or a project. Jawad is open to full-time, part-time or contract work, and the first task is free so you can judge the work first. Tell him what you need and he\'ll reply with a clear number.'],
@@ -67,8 +67,8 @@
       actions: [{ label: 'Download CV', href: CV, download: true }] },
     { id: 'contact', chip: 'How do I reach you?',
       re: /(contact|email|reach|\bcall\b|meet|book|talk|linkedin|phone|whatsapp|hello|\bhi\b|\bhey\b|salam)/i,
-      text: ['Email jawadyaseen140@gmail.com or book a 15-minute call. He replies within a day, in your time zone.'],
-      actions: [{ label: 'Book a call', href: MAIL }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jawadyaseen', ext: true }] }
+      text: ['Email jawadyaseen140@gmail.com or book a 30-minute call. He replies within a day, in your time zone.'],
+      actions: [{ label: 'Book a 30-min call', href: 'https://calendly.com/jawadyaseen140/30min', ext: true }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jawadyaseen', ext: true }] }
   ];
 
   var FALLBACK = {
