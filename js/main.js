@@ -320,7 +320,7 @@
     var projs = $$('.proj');
     projs.forEach(function (p, i) {
       var next = projs[i + 1]; if (!next) return;
-      gsap.to($('.proj-card', p), { scale: .94, filter: 'brightness(.93)', ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top ' + (NAV() + 24), scrub: true } });
+      gsap.fromTo($('.proj-card', p), { scale: 1, filter: 'brightness(1)' }, { scale: .94, filter: 'brightness(.93)', ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top ' + (NAV() + 24), scrub: true } });
     });
     return function () { dock(false); };
   });
