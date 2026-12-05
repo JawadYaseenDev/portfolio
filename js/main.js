@@ -314,6 +314,14 @@
 
   /* ---------- scroll ---------- */
   var mm = gsap.matchMedia();
+  mm.add('(max-width: 820px)', function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.svc5 .svc'));
+    cards.forEach(function (c, i) {
+      var next = cards[i + 1]; if (!next) return;
+      gsap.fromTo(c, { scale: 1, filter: 'brightness(1)' }, { scale: .92, filter: 'brightness(.9)', ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top ' + (NAV() + 14), scrub: true } });
+    });
+  });
+
   mm.add('(min-width: 821px)', function () {
     gsap.to('.hero-name', { yPercent: -25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     ScrollTrigger.create({ trigger: '.hero', start: 'bottom 35%', onEnter: function () { dock(true); }, onLeaveBack: function () { dock(false); } });
@@ -331,7 +339,7 @@
   $$('p.reveal, .offer').forEach(function (el) {
     gsap.from(el, { y: 24, autoAlpha: 0, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
-  [['.svc-grid', '.svc'], ['.prod-grid', '.prod'], ['.ww-grid', '.site'], ['.bento', '.bt'], ['.facts', '.fact'], ['.skill-groups', '.sg'], ['.post-grid', '.post-card']].forEach(function (pair) {
+  [['.prod-grid', '.prod'], ['.ww-grid', '.site'], ['.bento', '.bt'], ['.facts', '.fact'], ['.skill-groups', '.sg'], ['.post-grid', '.post-card']].forEach(function (pair) {
     var box = $(pair[0]); if (!box) return;
     gsap.from($$(pair[1], box), { y: 50, autoAlpha: 0, duration: 1, stagger: .08, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: box, start: 'top 85%' } });
   });
