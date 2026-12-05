@@ -247,18 +247,7 @@
     if (loader) loader.remove();
     if (agent) agent.greet();
     window.addEventListener('scroll', function () { dock(window.scrollY > window.innerHeight * .8 && window.innerWidth > 820); }, { passive: true });
-    /* process: progress line fills as you scroll, steps light up */
-  (function () {
-    var list = document.querySelector('.steps5'); if (!list) return;
-    var items = Array.prototype.slice.call(list.querySelectorAll('li'));
-    ScrollTrigger.create({ trigger: list, start: 'top 75%', end: 'bottom 45%', scrub: true,
-      onUpdate: function (self) {
-        var p = self.progress; list.style.setProperty('--p', p.toFixed(3));
-        items.forEach(function (li, i) { li.classList.toggle('on', p >= i / (items.length - 1) - 0.02); });
-      } });
-  })();
-
-  $$('.flow').forEach(function (f) { f.classList.add('is-on'); });
+    $$('.flow').forEach(function (f) { f.classList.add('is-on'); });
     return;
   }
 
@@ -349,6 +338,17 @@
   $$('.proj-text > *, .timeline li, .certs, .about-intro > p, .research-foot').forEach(function (el) {
     gsap.from(el, { y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
   });
+
+  /* process: progress line fills as you scroll, steps light up */
+  (function () {
+    var list = document.querySelector('.steps5'); if (!list) return;
+    var items = Array.prototype.slice.call(list.querySelectorAll('li'));
+    ScrollTrigger.create({ trigger: list, start: 'top 75%', end: 'bottom 45%', scrub: true,
+      onUpdate: function (self) {
+        var p = self.progress; list.style.setProperty('--p', p.toFixed(3));
+        items.forEach(function (li, i) { li.classList.toggle('on', p >= i / (items.length - 1) - 0.02); });
+      } });
+  })();
 
   $$('.flow').forEach(function (f) {
     ScrollTrigger.create({ trigger: f, start: 'top 92%', end: 'bottom 8%', toggleClass: { targets: f, className: 'is-on' } });
