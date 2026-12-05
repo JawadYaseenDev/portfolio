@@ -206,7 +206,7 @@
     function place(b, i, first) {
       var g = band(), w = b.offsetWidth, h = b.offsetHeight;
       var mobile = window.innerWidth <= 820;
-      var cols = mobile ? 2 : 4, rows = Math.max(1, Math.min(mobile ? 3 : 2, Math.floor((g.bottom - g.top) / (h + 6))));
+      var cols = mobile ? 3 : 4, rows = Math.max(1, Math.min(mobile ? 2 : 2, Math.floor((g.bottom - g.top) / (h + 6))));
       var total = cols * rows, free = [];
       for (var c = 0; c < total; c++) if (slot.every(function (q, j) { return j === i || q !== c; }) && (first || c !== slot[i])) free.push(c);
       var pick = first ? [0, cols - 1, total - cols, total - 1, 1, 2][i] : free[Math.floor(Math.random() * free.length)];
