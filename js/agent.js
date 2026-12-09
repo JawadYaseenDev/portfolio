@@ -68,7 +68,7 @@
     { id: 'contact', chip: 'How do I reach you?',
       re: /(contact|email|reach|\bcall\b|meet|book|talk|linkedin|phone|whatsapp|hello|\bhi\b|\bhey\b|salam)/i,
       text: ['Email jawadyaseen140@gmail.com or book a 30-minute call. He replies within a day, in your time zone.'],
-      actions: [{ label: 'Book a 30-min call', href: 'https://calendly.com/jawadyaseen140/30min', ext: true }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jawadyaseen', ext: true }] }
+      actions: [{ label: 'Book a 30-min call', href: 'https://calendly.com/jawadyaseen140/30min', ext: true }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jawad-yaseen-606ba6285', ext: true }] }
   ];
 
   var FALLBACK = {
