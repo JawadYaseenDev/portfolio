@@ -9,7 +9,7 @@
       lead: 'An AI voice agent that answers every call 24/7 in your business name, qualifies the caller and books the job straight into your calendar.',
       steps: [['Answers', 'First ring, day or night'], ['Qualifies', 'Need, address, urgency'], ['Books and logs', 'Calendar, SMS, CRM']],
       forWho: 'Home-service companies that can\'t afford a missed call: HVAC, plumbing, cleaning, repairs.',
-      status: 'Live with clients. Their names stay private at their request.' },
+      status: 'In pilot.' },
     traveldesk: { name: 'TravelDesk', type: 'Calling agent + CRM for travel',
       lead: 'An AI agent that answers package questions around the clock, plus a CRM that tracks every traveller from first call to departure.',
       steps: [['Answers inquiries', 'Packages, dates, prices'], ['Follows up', 'Calls, SMS and email'], ['Tracks bookings', 'Docs, deposits, departures']],
@@ -161,7 +161,7 @@
       '<div class="sheet-meta"><div><small>Built for</small><p>' + esc(d.forWho) + '</p></div><div><small>Status</small><p>' + esc(d.status) + '</p></div></div>' +
       '<p class="ps-type" style="margin-bottom:10px">How setup works</p>' +
       '<ul class="sheet-setup"><li>1 · Research how you work</li><li>2 · Configure to your tools</li><li>3 · Test on real data</li><li>4 · Keep improving</li></ul>' +
-      '<div class="sheet-cta"><a class="btn btn-primary" href="' + MAIL(d.name) + '">Ask about ' + esc(d.name) + '</a><button class="btn btn-quiet" type="button" data-close>Close</button></div>';
+      '<div class="sheet-cta"><a class="btn btn-primary" href="' + MAIL(d.name) + '">' + (id === 'pickwell' ? 'Request a demo' : 'Ask about ' + esc(d.name)) + '</a><button class="btn btn-quiet" type="button" data-close>Close</button></div>';
     body.querySelector('[data-close]').addEventListener('click', close);
     if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', '');
     if (window.__lenis) window.__lenis.stop();
